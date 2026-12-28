@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Group Trip Budget &amp; Fair Split-Bill Calculator — Wright Template Co.</title>
+  <meta name="description" content="Free zero-signup group trip calculator: budget total cost per person, track who paid what, and compute the exact minimum Venmo/Zelle transfers to settle up fairly." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Group Trip Budget &amp; Who-Pays-Whom Split Calculator" />
+  <meta property="og:description" content="No awkward vacation math: calculate per-person cost + exact settlement transfers in 30 seconds. Zero email or cookies." />
+  <meta property="og:url" content="https://wrighttemplateco.pages.dev/trip-calc/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Free Group Trip Split-Bill Calculator" />
+  <meta name="twitter:description" content="Track shared trip payments &amp; get instant fair settlement transfers — zero email required." />
+  <link rel="canonical" href="https://wrighttemplateco.pages.dev/trip-calc/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Group Trip Budget & Fair Split-Bill Calculator",
+          "url": "https://wrighttemplateco.pages.dev/trip-calc/",
+          "applicationCategory": "TravelApplication",
+          "operatingSystem": "All",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "publisher": { "@type": "Organization", "name": "Wright Template Co." }
+        }
+      ]
+    }
+  </script>
+  <style>
+    :root { --dark:#164E63; --med:#0E7490; --soft:#E0EFF3; --bg:#F2F8FA; --sand:#FBF9F4; --ink:#16262E; --muted:#536872; --border:#BFD5DC; --white:#FFFFFF; --green-bg:#E6F4EA; --green-fg:#137333; --red-bg:#FCE8E6; --red-fg:#A50E0E; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:linear-gradient(180deg,var(--bg) 0%,var(--sand) 100%); color:var(--ink); line-height:1.5; padding:20px 16px 80px; }
+    .wrap { max-width:860px; margin:0 auto; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; font-size:13px; flex-wrap:wrap; }
+    .topbar a { color:var(--dark); text-decoration:none; font-weight:700; }
+    .hero { text-align:center; margin-bottom:20px; }
+    .eyebrow { display:inline-block; background:var(--white); color:var(--dark); border:1px solid var(--border); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+    .hero h1 { font-size:clamp(24px,4.2vw,35px); color:var(--dark); letter-spacing:-0.02em; margin-bottom:8px; line-height:1.15; }
+    .hero p { color:var(--muted); max-width:620px; margin:0 auto; font-size:15px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .card { background:var(--white); border:1.5px solid var(--border); border-radius:18px; padding:20px; box-shadow:0 6px 20px rgba(22,78,99,0.06); }
+    .card h2 { font-size:16px; color:var(--dark); margin-bottom:12px; }
+    .t-row { display:grid; grid-template-columns:1.2fr 1fr; gap:8px; margin-bottom:8px; }
+    label { display:block; font-size:12px; font-weight:700; margin:8px 0 4px; }
+    input[type="text"], input[type="number"] { width:100%; padding:10px 11px; border:1.5px solid var(--border); border-radius:10px; font-size:14.5px; background:#FFFDF5; min-height:42px; }
+    .kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+    .kpi { background:var(--sand); border:1px solid var(--border); border-left:4px solid var(--dark); border-radius:12px; padding:11px; }
+    .kpi.med { border-left-color:var(--med); }
+    .kpi-lbl { font-size:10.5px; font-weight:700; text-transform:uppercase; color:var(--muted); }
+    .kpi-val { font-size:21px; font-weight:800; color:var(--dark); }
+    .bal-row { display:flex; justify-content:space-between; padding:8px 10px; border-radius:10px; margin-bottom:6px; font-size:13.5px; font-weight:600; }
+    .bal-pos { background:var(--green-bg); color:var(--green-fg); }
+    .bal-neg { background:var(--red-bg); color:var(--red-fg); }
+    .bal-zero { background:var(--soft); color:var(--dark); }
+    .xfer { background:var(--sand); border:1px solid var(--border); border-radius:10px; padding:9px 12px; margin-top:7px; font-size:13.5px; font-weight:700; color:var(--dark); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:11px 18px; border-radius:999px; text-decoration:none; font-weight:700; font-size:14px; border:0; cursor:pointer; }
+    .btn-ghost { background:var(--soft); color:var(--dark); width:100%; margin-top:10px; }
+    .btn-primary { background:var(--med); color:var(--white); }
+    .btn-secondary { background:var(--white); color:var(--dark); }
+    .cta-box { margin-top:18px; background:linear-gradient(135deg,var(--dark) 0%,#0B3544 100%); color:var(--white); border-radius:18px; padding:22px; text-align:center; }
+    .cta-box h3 { font-size:20px; margin-bottom:6px; }
+    .cta-box p { font-size:14px; color:#D7EBF1; max-width:580px; margin:0 auto 14px; }
+    .btns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    footer { text-align:center; font-size:12px; color:var(--muted); margin-top:22px; }
+    footer a { color:var(--dark); font-weight:600; text-decoration:none; }
+    @media (max-width:720px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar">
+      <a href="/">← Wright Template Co. Hub</a>
+      <a href="/all?utm_source=trip_calc&amp;utm_medium=nav">Full Catalog →</a>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">Free Tool • Zero Signup • Instant Transfers</div>
+      <h1>Group Trip Split-Bill Calculator</h1>
+      <p>Enter what each traveler paid — get instant fair shares and the smallest number of Venmo/Zelle transfers to settle everyone to $0.</p>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Who Paid What? (Leave Blank to Skip)</h2>
+        <div class="t-row" style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:2px;"><span>Traveler Name</span><span>Total Paid ($)</span></div>
+        <div id="inputs"></div>
+        <label for="days">Trip Length (nights / days)</label>
+        <input id="days" type="number" min="1" max="60" value="7" />
+        <button class="btn btn-ghost" id="copyBtn" type="button">📋 Copy Settlement Plan for Group Chat</button>
+      </div>
+
+      <div class="card">
+        <h2>Fair Split &amp; Settle-Up Plan</h2>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-lbl">Total Group Spend</div><div class="kpi-val" id="outTot">$0.00</div></div>
+          <div class="kpi med"><div class="kpi-lbl">Fair Share / Person</div><div class="kpi-val" id="outShare">$0.00</div></div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;" id="outDaily"></div>
+        <div id="balances"></div>
+        <h3 style="font-size:13px;color:var(--dark);margin-top:14px;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em;">Minimum Transfers Needed</h3>
+        <div id="transfers"></div>
+      </div>
+    </section>
+
+    <section class="cta-box">
+      <h3>Planning a 2027 Getaway, Bachelorette, or Family Trip?</h3>
+      <p>Our <strong>10-Tab Travel &amp; Group Trip Hub</strong> handles budgets, shared receipts, day-by-day itineraries, refundable cancellation alerts, packing progress bar &amp; FX cheat sheets.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="/all?utm_source=trip_calc&amp;utm_medium=cta">Shop Wright Template Co. →</a>
+        <a class="btn btn-secondary" href="/wedding-calc/">Planning a Wedding? Free Calc</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Zero logins, zero tracking cookies — all calculations happen locally inside your browser.</p>
+      <p style="margin-top:6px;"><a href="/wedding-calc/">Wedding Calc</a> • <a href="/paycheck-calc/">Paycheck Calc</a> • <a href="/tax-calc/">1099 Tax Calc</a> • <a href="/grocery-calc/">Grocery Calc</a> • <a href="/pricing-calc/">Seller Margin Calc</a></p>
+    </footer>
+  </main>
+
+  <script>
+    const defaults = [
+      ["Maya", 2880],
+      ["Jordan", 2272],
+      ["Elena", 608],
+      ["Liam", 580],
+      ["", ""],
+      ["", ""],
+    ];
+    const inputsEl = document.getElementById("inputs");
+    defaults.forEach(([name, amt], i) => {
+      const row = document.createElement("div");
+      row.className = "t-row";
+      row.innerHTML = `<input type="text" id="n${i}" placeholder="Traveler ${i+1}" value="${name}" aria-label="Traveler ${i+1} name" />` +
+                      `<input type="number" id="a${i}" min="0" step="0.01" placeholder="0.00" value="${amt}" aria-label="Traveler ${i+1} paid" />`;
+      inputsEl.appendChild(row);
+    });
+
+    const money = n => "$" + Math.abs(n).toFixed(2);
+    let chatText = "";
+
+    function calc() {
+      const people = [];
+      for (let i = 0; i < 6; i++) {
+        const name = document.getElementById("n" + i).value.trim();
+        const paid = Math.max(0, Number(document.getElementById("a" + i).value) || 0);
+        if (name) people.push({ name, paid });
+      }
+      const days = Math.max(1, Number(document.getElementById("days").value) || 1);
+      if (people.length === 0) return;
+
+      const total = people.reduce((s, p) => s + p.paid, 0);
+      const share = total / people.length;
+      document.getElementById("outTot").textContent = money(total);
+      document.getElementById("outShare").textContent = money(share);
+      document.getElementById("outDaily").textContent = `${people.length} travelers • ${money(share / days)} per person per day`;
+
+      const balDiv = document.getElementById("balances");
+      balDiv.innerHTML = "";
+      const creditors = [], debtors = [];
+      people.forEach(p => {
+        const bal = +(p.paid - share).toFixed(2);
+        const div = document.createElement("div");
+        div.className = "bal-row " + (bal > 0.01 ? "bal-pos" : bal < -0.01 ? "bal-neg" : "bal-zero");
+        div.innerHTML = `<span>${p.name} (paid ${money(p.paid)})</span><span>${bal > 0.01 ? "Gets " + money(bal) : bal < -0.01 ? "Owes " + money(bal) : "Settled"}</span>`;
+        balDiv.appendChild(div);
+        if (bal > 0.01) creditors.push({ name: p.name, amt: bal });
+        if (bal < -0.01) debtors.push({ name: p.name, amt: -bal });
+      });
+
+      creditors.sort((a, b) => b.amt - a.amt);
+      debtors.sort((a, b) => b.amt - a.amt);
+      const xfers = [];
+      let ci = 0, di = 0;
+      while (ci < creditors.length && di < debtors.length) {
+        const pay = Math.min(creditors[ci].amt, debtors[di].amt);
+        if (pay >= 0.01) xfers.push(`${debtors[di].name} → pays ${creditors[ci].name}: ${money(pay)}`);
+        creditors[ci].amt = +(creditors[ci].amt - pay).toFixed(2);
+        debtors[di].amt = +(debtors[di].amt - pay).toFixed(2);
+        if (creditors[ci].amt < 0.01) ci++;
+        if (debtors[di].amt < 0.01) di++;
+      }
+      const xDiv = document.getElementById("transfers");
+      xDiv.innerHTML = xfers.length ? xfers.map(t => `<div class="xfer">💸 ${t}</div>`).join("") : `<div class="xfer">Everyone is already settled!</div>`;
+      chatText = `Trip Split Summary (${people.length} travelers, ${money(total)} total, ${money(share)}/person):\n` + (xfers.length ? xfers.join("\n") : "Everyone is settled!");
+    }
+
+    document.querySelectorAll("input").forEach(inp => inp.addEventListener("input", calc));
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("copyBtn");
+      try { await navigator.clipboard.writeText(chatText); btn.textContent = "✓ Copied for Group Chat!"; }
+      catch { btn.textContent = "Ready to copy"; }
+      setTimeout(() => { btn.textContent = "📋 Copy Settlement Plan for Group Chat"; }, 2000);
+    });
+    calc();
+  </script>
+</body>
+</html>

@@ -13,11 +13,23 @@ const DESTINATION_URLS = {
   "wedding-bundle": "https://payhip.com/b/gz8K2",
   "wedding-sheet": "https://payhip.com/b/BUhLR",
 
-  // Wave 2 future spreadsheet kit fallbacks (routes to live related PDF planner / storefront today)
+  // Wave 2–5 future spreadsheet kit fallbacks (routes to live related PDF / storefront today)
   "paycheck-kit": "https://payhip.com/b/wAf3e",
   "paycheck-sheet": "https://payhip.com/b/wAf3e",
   "bookkeeping-kit": "https://payhip.com/WrightTemplateCo",
   "bookkeeping-sheet": "https://payhip.com/WrightTemplateCo",
+  "grocery-kit": "https://payhip.com/b/0DmPU",
+  "grocery-sheet": "https://payhip.com/b/0DmPU",
+  "pricing-kit": "https://payhip.com/WrightTemplateCo",
+  "pricing-sheet": "https://payhip.com/WrightTemplateCo",
+  "trip-kit": "https://payhip.com/WrightTemplateCo",
+  "trip-sheet": "https://payhip.com/WrightTemplateCo",
+
+  // Live Activity Packs 02–05 (Verified Live from Master Catalog)
+  "st-patricks": "https://payhip.com/b/MNTts",
+  "chore-chart": "https://payhip.com/b/PDlSN",
+  "birthday-pack": "https://payhip.com/b/Xmunz",
+  "home-cleaning-meal": "https://payhip.com/b/o4wr9",
 
   // Storefront
   "all": "https://payhip.com/WrightTemplateCo",
