@@ -4,8 +4,8 @@
  * Counts aggregate clicks per (date + slug + utm_source + utm_campaign) in Cloudflare KV
  * if CLICK_METRICS binding is configured. Zero IP addresses, zero cookies, zero buyer PII.
  *
- * Update "wedding-bundle" and "wedding-sheet" below the moment Gemini/Ian publish the
- * live Payhip /b/... URLs. All other live slugs map to verified Payhip listings.
+ * Wave 1 (Dec 27, 2026) and Wave 2A/2B (Dec 27, 2026) Payhip /b/... URLs are LIVE.
+ * Update Wave 3–5 kit/sheet slugs below as soon as Gemini publishes them.
  */
 
 const DESTINATION_URLS = {
@@ -13,11 +13,13 @@ const DESTINATION_URLS = {
   "wedding-bundle": "https://payhip.com/b/gz8K2",
   "wedding-sheet": "https://payhip.com/b/BUhLR",
 
-  // Wave 2–5 future spreadsheet kit fallbacks (routes to live related PDF / storefront today)
-  "paycheck-kit": "https://payhip.com/b/wAf3e",
-  "paycheck-sheet": "https://payhip.com/b/wAf3e",
-  "bookkeeping-kit": "https://payhip.com/WrightTemplateCo",
-  "bookkeeping-sheet": "https://payhip.com/WrightTemplateCo",
+  // Wave 2A & 2B LIVE Payhip /b/... URLs (Published Dec 27, 2026)
+  "paycheck-kit": "https://payhip.com/b/5LqkT",
+  "paycheck-sheet": "https://payhip.com/b/wTW3i",
+  "bookkeeping-kit": "https://payhip.com/b/Jla5M",
+  "bookkeeping-sheet": "https://payhip.com/b/8zpJO",
+
+  // Wave 3–5 future spreadsheet kit fallbacks (routes to live related PDF / storefront today)
   "grocery-kit": "https://payhip.com/b/0DmPU",
   "grocery-sheet": "https://payhip.com/b/0DmPU",
   "pricing-kit": "https://payhip.com/WrightTemplateCo",
