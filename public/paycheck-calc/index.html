@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 2027 Paycheck Split, Debt Snowball &amp; Subscription Audit Calculator — Wright Template Co.</title>
+  <meta name="description" content="Free 3-in-1 paycheck budget calculator: 50/30/20 biweekly split (spots 3-paycheck months), Debt Snowball vs. Avalanche payoff date &amp; interest saved, and forgotten subscription bleed audit." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free 2027 Paycheck Budget &amp; Debt Snowball Calculator" />
+  <meta property="og:description" content="Find your exact debt-free month, interest saved, biweekly 3-paycheck bonus months, and annual subscription savings in 60 seconds — zero email required." />
+  <meta property="og:url" content="https://wrighttemplateco.pages.dev/paycheck-calc/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://wrighttemplateco.pages.dev/paycheck-calc/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free 2027 Paycheck Budget & Debt Snowball Calculator",
+          "url": "https://wrighttemplateco.pages.dev/paycheck-calc/",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "All",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "publisher": { "@type": "Organization", "name": "Wright Template Co." }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is the difference between Debt Snowball and Debt Avalanche?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Debt Snowball pays off the smallest balance first for fast momentum, then rolls that payment into the next debt. Debt Avalanche pays off the highest APR first, usually saving slightly more total interest."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why do biweekly earners get two 3-paycheck months per year?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Paid every two weeks means 26 paychecks per year instead of 24. Budgeting off 2 paychecks per month leaves two 'extra' paychecks each year that can go straight to emergency savings or debt payoff."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+  <style>
+    :root {
+      --forest: #1F4E3D;
+      --sage: #2E6F55;
+      --soft: #DCEBE2;
+      --mint: #F2F7F4;
+      --ivory: #FAF8F2;
+      --ink: #1E2421;
+      --muted: #5A6660;
+      --border: #C6D8CE;
+      --white: #FFFFFF;
+      --green-bg: #E6F4EA;
+      --green-fg: #137333;
+      --red-bg: #FCE8E6;
+      --red-fg: #A50E0E;
+      --gold-bg: #FBF0D5;
+      --gold-fg: #8A5A00;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: linear-gradient(180deg, var(--mint) 0%, var(--ivory) 100%);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 20px 16px 90px;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 13px; flex-wrap: wrap; }
+    .topbar a { color: var(--forest); text-decoration: none; font-weight: 700; }
+    .hero { text-align: center; margin-bottom: 18px; }
+    .eyebrow { display: inline-block; background: var(--white); color: var(--forest); border: 1px solid var(--border); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(24px, 4.2vw, 35px); color: var(--forest); letter-spacing: -0.02em; margin-bottom: 8px; line-height: 1.15; }
+    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto; font-size: 15px; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; background: rgba(255,255,255,0.8); padding: 6px; border-radius: 14px; border: 1.5px solid var(--border); }
+    .tab-btn { appearance: none; border: 0; background: transparent; color: var(--forest); font-weight: 700; font-size: 13px; padding: 11px 10px; border-radius: 10px; cursor: pointer; min-height: 44px; }
+    .tab-btn[aria-selected="true"] { background: var(--forest); color: var(--white); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 720px) { .grid, .tabs { grid-template-columns: 1fr; } }
+    .panel { background: var(--white); border: 1.5px solid var(--border); border-radius: 18px; padding: 20px; box-shadow: 0 6px 20px rgba(31,78,61,0.06); }
+    .panel h2 { font-size: 16.5px; color: var(--forest); margin-bottom: 12px; }
+    label { display: block; font-size: 12.6px; font-weight: 600; margin-bottom: 4px; }
+    input[type="number"], select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--mint); font-size: 15px; color: var(--ink); margin-bottom: 11px; min-height: 44px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .debt-row { display: grid; grid-template-columns: 1.4fr 1fr 0.8fr 0.9fr; gap: 6px; margin-bottom: 8px; }
+    .debt-row input { margin-bottom: 0; font-size: 13px; padding: 8px; min-height: 38px; }
+    .debt-hdr { display: grid; grid-template-columns: 1.4fr 1fr 0.8fr 0.9fr; gap: 6px; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .kpi-box { border-radius: 12px; padding: 14px; margin-bottom: 14px; background: var(--green-bg); border: 1.5px solid #BCE0C6; }
+    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--green-fg); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-size: 30px; font-weight: 800; color: var(--green-fg); line-height: 1.1; margin: 2px 0; }
+    .kpi-sub { font-size: 12.5px; color: #0F5223; }
+    .gold-box { border-radius: 12px; padding: 12px; margin-top: 12px; background: var(--gold-bg); border: 1.5px solid #EBD08C; font-size: 12.8px; color: var(--gold-fg); font-weight: 600; }
+    .stat-list { list-style: none; }
+    .stat-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #E6EEE9; font-size: 13.5px; }
+    .stat-list li strong { color: var(--forest); text-align: right; white-space: nowrap; }
+    .sub-toggle { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 7px; font-size: 13.2px; cursor: pointer; background: var(--mint); }
+    .sub-toggle input { width: 17px; height: 17px; accent-color: var(--forest); }
+    .cta-card { margin-top: 22px; background: linear-gradient(135deg, var(--forest) 0%, var(--sage) 100%); color: var(--white); border-radius: 20px; padding: 26px 22px; text-align: center; box-shadow: 0 12px 28px rgba(31,78,61,0.22); }
+    .cta-card h3 { font-size: clamp(19px, 3vw, 23px); margin-bottom: 8px; }
+    .cta-card p { font-size: 14.2px; color: #DCEBE2; max-width: 600px; margin: 0 auto 16px; }
+    .cta-btn { display: inline-block; background: var(--white); color: var(--forest); font-weight: 800; font-size: 15px; padding: 13px 26px; border-radius: 999px; text-decoration: none; min-height: 46px; }
+    .cta-secondary { display: block; margin-top: 12px; color: #EEF5F0; font-size: 13px; font-weight: 600; text-decoration: underline; }
+    .note { text-align: center; margin-top: 18px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="/?utm_source=paycheck_calc&amp;utm_medium=nav">← Wright Template Co.</a>
+      <a href="/budget-2027?utm_source=paycheck_calc&amp;utm_medium=nav&amp;utm_campaign=budget_2027">Shop 2027 Budget Planner ($9.99) →</a>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">100% Free • No Email Required • Browser-Side Only</div>
+      <h1>Free 2027 Paycheck Split &amp; Debt Snowball Calculator</h1>
+      <p>Map your 50/30/20 paycheck plan, compare Debt Snowball vs. Avalanche payoff dates, and uncover forgotten subscription bleed in 60 seconds.</p>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="split">1. Paycheck 50/30/20</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="debt">2. Debt Snowball vs. Avalanche</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="subs">3. Subscription Audit</button>
+    </div>
+
+    <section class="tab-panel active" id="panel-split">
+      <div class="grid">
+        <div class="panel">
+          <h2>Enter Your Take-Home Pay</h2>
+          <label for="payAmt">Net Paycheck Amount (after tax, $)</label>
+          <input id="payAmt" type="number" min="0" step="100" value="2400" />
+          <label for="payFreq">Pay Frequency</label>
+          <select id="payFreq">
+            <option value="26" selected>Biweekly (26 paychecks/yr)</option>
+            <option value="24">Semi-Monthly (24 paychecks/yr)</option>
+            <option value="52">Weekly (52 paychecks/yr)</option>
+            <option value="12">Monthly (12 paychecks/yr)</option>
+          </select>
+          <div class="two-col">
+            <div><label for="pctNeed">Needs %</label><input id="pctNeed" type="number" min="0" max="100" value="50" /></div>
+            <div><label for="pctWant">Wants %</label><input id="pctWant" type="number" min="0" max="100" value="30" /></div>
+          </div>
+          <label for="pctSave">Savings &amp; Extra Debt %</label>
+          <input id="pctSave" type="number" min="0" max="100" value="20" />
+        </div>
+        <div class="panel">
+          <h2>Your Baseline Monthly Blueprint</h2>
+          <div class="kpi-box">
+            <div class="kpi-label">Base Monthly Take-Home (2-Paycheck Budget)</div>
+            <div class="kpi-val" id="outBaseMo">$4,800</div>
+            <div class="kpi-sub" id="outAnnual">Annualized take-home: $62,400/yr</div>
+          </div>
+          <ul class="stat-list">
+            <li><span>Needs (Bills, Groceries, Housing)</span><strong id="outNeeds">$2,400/mo</strong></li>
+            <li><span>Wants (Dining, Fun, Lifestyle)</span><strong id="outWants">$1,440/mo</strong></li>
+            <li><span>Savings &amp; Debt Payoff</span><strong id="outSave">$960/mo</strong></li>
+            <li><span>Per-Paycheck Needs / Wants / Save</span><strong id="outPerCheck">$1,200 / $720 / $480</strong></li>
+          </ul>
+          <div class="gold-box" id="magicBox">Biweekly Bonus: You get TWO 3-paycheck months in 2027 — an extra $4,800/yr to send straight to debt or savings!</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-debt">
+      <div class="grid">
+        <div class="panel">
+          <h2>Enter Up to 4 Debts</h2>
+          <div class="debt-hdr"><span>Debt</span><span>Balance $</span><span>APR %</span><span>Min $/mo</span></div>
+          <div class="debt-row"><input id="d1n" value="Card A" aria-label="Debt 1 name" /><input id="d1b" type="number" value="1850" aria-label="Debt 1 balance" /><input id="d1r" type="number" step="0.1" value="24.0" aria-label="Debt 1 APR" /><input id="d1m" type="number" value="65" aria-label="Debt 1 min" /></div>
+          <div class="debt-row"><input id="d2n" value="Medical" aria-label="Debt 2 name" /><input id="d2b" type="number" value="950" aria-label="Debt 2 balance" /><input id="d2r" type="number" step="0.1" value="0" aria-label="Debt 2 APR" /><input id="d2m" type="number" value="50" aria-label="Debt 2 min" /></div>
+          <div class="debt-row"><input id="d3n" value="Card B" aria-label="Debt 3 name" /><input id="d3b" type="number" value="4200" aria-label="Debt 3 balance" /><input id="d3r" type="number" step="0.1" value="27.0" aria-label="Debt 3 APR" /><input id="d3m" type="number" value="135" aria-label="Debt 3 min" /></div>
+          <div class="debt-row"><input id="d4n" value="Auto Loan" aria-label="Debt 4 name" /><input id="d4b" type="number" value="9800" aria-label="Debt 4 balance" /><input id="d4r" type="number" step="0.1" value="6.5" aria-label="Debt 4 APR" /><input id="d4m" type="number" value="380" aria-label="Debt 4 min" /></div>
+          <label for="extraPay" style="margin-top:12px;">Extra Monthly Payoff Budget ($/mo)</label>
+          <input id="extraPay" type="number" min="0" step="25" value="400" />
+        </div>
+        <div class="panel">
+          <h2>Snowball vs. Avalanche Results</h2>
+          <div class="kpi-box">
+            <div class="kpi-label">Interest Saved (vs. Minimums Only)</div>
+            <div class="kpi-val" id="outIntSaved">$2,282</div>
+            <div class="kpi-sub" id="outDebtSub">Snowball: 18 mo • Avalanche: 18 mo</div>
+          </div>
+          <ul class="stat-list">
+            <li><span>Total Debt Balance</span><strong id="outDebtBal">$16,800</strong></li>
+            <li><span>Minimums Only Payoff</span><strong id="outMinMo">—</strong></li>
+            <li><span>Debt Snowball (Smallest First)</span><strong id="outSnow">—</strong></li>
+            <li><span>Debt Avalanche (Highest APR First)</span><strong id="outAval">—</strong></li>
+            <li><span>Months Shaved Off</span><strong id="outMoSaved">—</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-subs">
+      <div class="grid">
+        <div class="panel">
+          <h2>Check Any Unused Subscriptions</h2>
+          <label class="sub-toggle"><span>Unused Streaming App ($14.99/mo)</span><input type="checkbox" class="sub-cb" data-mo="14.99" checked /></label>
+          <label class="sub-toggle"><span>Unused Delivery Pass ($9.99/mo)</span><input type="checkbox" class="sub-cb" data-mo="9.99" checked /></label>
+          <label class="sub-toggle"><span>Backup Fitness / Wellness App ($19.99/mo)</span><input type="checkbox" class="sub-cb" data-mo="19.99" checked /></label>
+          <label class="sub-toggle"><span>Extra Cloud Storage Tier ($9.99/mo)</span><input type="checkbox" class="sub-cb" data-mo="9.99" /></label>
+          <label class="sub-toggle"><span>Duplicate Music / News App ($11.99/mo)</span><input type="checkbox" class="sub-cb" data-mo="11.99" /></label>
+          <label class="sub-toggle"><span>Forgot-to-Cancel Free Trial ($24.99/mo)</span><input type="checkbox" class="sub-cb" data-mo="24.99" /></label>
+        </div>
+        <div class="panel">
+          <h2>Instant Cash Found</h2>
+          <div class="kpi-box">
+            <div class="kpi-label">Annual Subscription Bleed Reclaimed</div>
+            <div class="kpi-val" id="outSubYr">$540/yr</div>
+            <div class="kpi-sub" id="outSubMo">$44.97/mo freed up for savings or debt payoff</div>
+          </div>
+          <p style="font-size:13.2px; color:var(--muted);">Redirecting those monthly dollars into Debt Snowball cuts months off your payoff automatically — tracked cleanly inside our 10-tab 2027 Paycheck Budget &amp; Debt Snowball Sheet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-card">
+      <h3 id="ctaTitle">Start 2027 Knowing Where Every Dollar Goes</h3>
+      <p>Grab our <strong>2027 Budget, Bill &amp; Debt-Payoff Planner (3 Aesthetic Editions)</strong> right now — track every bill, sinking fund &amp; debt snowball cleanly with zero spreadsheet overwhelm.</p>
+      <a class="cta-btn" href="/budget-2027?utm_source=paycheck_calc&amp;utm_medium=result_cta&amp;utm_campaign=budget_2027">Get the 2027 Budget &amp; Debt Planner — $9.99 →</a>
+      <a class="cta-secondary" href="/all?utm_source=paycheck_calc&amp;utm_medium=secondary_cta&amp;utm_campaign=full_store">Browse All 60+ Planners &amp; Spreadsheets →</a>
+    </section>
+
+    <p class="note">For educational &amp; planning estimation only — not financial, tax, or investment advice. 100% browser-side calculator (your numbers never leave your device).</p>
+  </div>
+
+  <script>
+    const fmt = (n) => "$" + Math.round(n).toLocaleString("en-US");
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const t = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-btn").forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${t}`));
+      });
+    });
+
+    function calcSplit() {
+      const amt = Math.max(0, Number(document.getElementById("payAmt").value) || 0);
+      const freq = Number(document.getElementById("payFreq").value) || 26;
+      const pN = Math.max(0, Number(document.getElementById("pctNeed").value) || 0) / 100;
+      const pW = Math.max(0, Number(document.getElementById("pctWant").value) || 0) / 100;
+      const pS = Math.max(0, Number(document.getElementById("pctSave").value) || 0) / 100;
+      const basePerMo = freq === 26 || freq === 24 ? 2 : freq === 52 ? 4 : 1;
+      const baseMo = amt * basePerMo;
+      const annual = amt * freq;
+      const extraChecks = freq === 26 ? 2 : freq === 52 ? 4 : 0;
+
+      document.getElementById("outBaseMo").textContent = fmt(baseMo);
+      document.getElementById("outAnnual").textContent = `Annualized take-home: ${fmt(annual)}/yr`;
+      document.getElementById("outNeeds").textContent = `${fmt(baseMo * pN)}/mo`;
+      document.getElementById("outWants").textContent = `${fmt(baseMo * pW)}/mo`;
+      document.getElementById("outSave").textContent = `${fmt(baseMo * pS)}/mo`;
+      document.getElementById("outPerCheck").textContent = `${fmt(amt * pN)} / ${fmt(amt * pW)} / ${fmt(amt * pS)}`;
+      document.getElementById("magicBox").textContent = extraChecks > 0
+        ? `Bonus Paycheck Alert: ${freq} paychecks/yr means ${extraChecks} extra paychecks = ${fmt(amt * extraChecks)}/yr straight to debt or savings!`
+        : "Tip: Direct any tax refunds, bonuses, or side income directly into your Debt Snowball.";
+    }
+
+    function simulate(debts, extra, strategy) {
+      let items = debts.filter((d) => d.bal > 0).map((d) => ({ ...d }));
+      let totalInterest = 0;
+      let months = 0;
+      const totalMin = items.reduce((s, d) => s + d.min, 0);
+      while (items.some((d) => d.bal > 0.01) && months < 360) {
+        months++;
+        let availExtra = extra;
+        for (const d of items) {
+          if (d.bal <= 0.01) {
+            availExtra += d.min;
+            continue;
+          }
+          const interest = d.bal * (d.apr / 100 / 12);
+          totalInterest += interest;
+          d.bal += interest;
+          const pay = Math.min(d.bal, d.min);
+          d.bal -= pay;
+          if (pay < d.min) availExtra += (d.min - pay);
+        }
+        const active = items.filter((d) => d.bal > 0.01);
+        active.sort((a, b) => strategy === "snowball" ? a.bal - b.bal : b.apr - a.apr);
+        for (const d of active) {
+          if (availExtra <= 0) break;
+          const hit = Math.min(d.bal, availExtra);
+          d.bal -= hit;
+          availExtra -= hit;
+        }
+      }
+      return { months, interest: totalInterest, totalMin };
+    }
+
+    function calcDebt() {
+      const debts = [1, 2, 3, 4].map((i) => ({
+        bal: Math.max(0, Number(document.getElementById(`d${i}b`).value) || 0),
+        apr: Math.max(0, Number(document.getElementById(`d${i}r`).value) || 0),
+        min: Math.max(0, Number(document.getElementById(`d${i}m`).value) || 0),
+      }));
+      const extra = Math.max(0, Number(document.getElementById("extraPay").value) || 0);
+      const totalBal = debts.reduce((s, d) => s + d.bal, 0);
+      const minRes = simulate(debts, 0, "snowball");
+      const snowRes = simulate(debts, extra, "snowball");
+      const avalRes = simulate(debts, extra, "avalanche");
+      const savedSnow = Math.max(0, minRes.interest - snowRes.interest);
+
+      document.getElementById("outDebtBal").textContent = fmt(totalBal);
+      document.getElementById("outMinMo").textContent = `${minRes.months} mo (${fmt(minRes.interest)} int.)`;
+      document.getElementById("outSnow").textContent = `${snowRes.months} mo (${fmt(snowRes.interest)} int.)`;
+      document.getElementById("outAval").textContent = `${avalRes.months} mo (${fmt(avalRes.interest)} int.)`;
+      document.getElementById("outIntSaved").textContent = fmt(savedSnow);
+      document.getElementById("outMoSaved").textContent = `${Math.max(0, minRes.months - snowRes.months)} months sooner`;
+      document.getElementById("outDebtSub").textContent = `Snowball: ${snowRes.months} mo • Avalanche: ${avalRes.months} mo`;
+      document.getElementById("ctaTitle").textContent = savedSnow > 0
+        ? `Keep ${fmt(savedSnow)} in Interest Out of Your Bank's Pocket in 2027`
+        : "Start 2027 Knowing Where Every Dollar Goes";
+    }
+
+    function calcSubs() {
+      let mo = 0;
+      document.querySelectorAll(".sub-cb:checked").forEach((cb) => {
+        mo += Number(cb.getAttribute("data-mo")) || 0;
+      });
+      document.getElementById("outSubYr").textContent = `${fmt(mo * 12)}/yr`;
+      document.getElementById("outSubMo").textContent = `$${mo.toFixed(2)}/mo freed up for savings or debt payoff`;
+    }
+
+    ["payAmt", "payFreq", "pctNeed", "pctWant", "pctSave"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", calcSplit);
+      document.getElementById(id).addEventListener("change", calcSplit);
+    });
+    document.querySelectorAll("#panel-debt input").forEach((el) => el.addEventListener("input", calcDebt));
+    document.querySelectorAll(".sub-cb").forEach((el) => el.addEventListener("change", calcSubs));
+    calcSplit();
+    calcDebt();
+    calcSubs();
+  </script>
+</body>
+</html>
