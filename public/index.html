@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wright Template Co. — Digital Planners, Wedding Binders & Budget Spreadsheets</title>
+  <meta name="description" content="Original printable & iPad digital planners, floral wedding binders, and auto-calculating Google Sheets & Excel trackers. Instant download." />
+  <style>
+    :root {
+      --berry: #8E1B47;
+      --plum: #6B2142;
+      --rose: #B56A78;
+      --blush: #FDF5F8;
+      --ivory: #FAF8F2;
+      --ink: #202124;
+      --muted: #5F6368;
+      --border: #E6C7D0;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: linear-gradient(180deg, var(--blush) 0%, var(--ivory) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+      line-height: 1.5;
+    }
+    .container { max-width: 540px; margin: 0 auto; }
+    .brand { text-align: center; margin-bottom: 24px; }
+    .badge {
+      display: inline-block;
+      background: var(--berry);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 28px; color: var(--berry); letter-spacing: -0.02em; margin-bottom: 6px; }
+    .tagline { color: var(--muted); font-size: 15px; }
+    .card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-decoration: none;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      color: var(--ink);
+      box-shadow: 0 4px 16px rgba(142, 27, 71, 0.06);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--berry);
+      box-shadow: 0 8px 22px rgba(142, 27, 71, 0.12);
+    }
+    .card.featured {
+      background: linear-gradient(135deg, var(--berry) 0%, var(--plum) 100%);
+      color: var(--white);
+      border-color: var(--berry);
+    }
+    .card.featured .sub { color: #F9DCE5; }
+    .card.featured .pill { background: var(--white); color: var(--berry); }
+    .card.tool {
+      background: var(--blush);
+      border: 2px solid var(--berry);
+    }
+    .title { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
+    .sub { font-size: 13px; color: var(--muted); }
+    .pill {
+      flex-shrink: 0;
+      background: var(--blush);
+      color: var(--berry);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--rose);
+      margin: 22px 4px 10px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer a { color: var(--berry); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="brand">
+      <div class="badge">Wright Template Co.</div>
+      <h1>Planners That Actually Work</h1>
+      <p class="tagline">Wedding binders, auto-calculating spreadsheets &amp; iPad planners — instant download.</p>
+    </header>
+
+    <div class="section-label">Free Interactive Tool</div>
+    <a class="card tool" href="/wedding-calc/?utm_source=linkhub&utm_medium=bio&utm_campaign=wedding_calc">
+      <div>
+        <div class="title">Free Wedding Hidden-Fee &amp; Bar Calculator</div>
+        <div class="sub">Catch 18–25% service charges, stacked tax, ice &amp; bartender counts in 30 sec.</div>
+      </div>
+      <span class="pill">Free Tool →</span>
+    </a>
+
+    <div class="section-label">Flagship Hybrid Bundles &amp; Best Sellers</div>
+    <a class="card featured" href="/wedding-bundle?utm_source=linkhub&utm_medium=bio&utm_campaign=wedding_hybrid">
+      <div>
+        <div class="title">Floral Wedding Binder + 10-Tab Auto Spreadsheet</div>
+        <div class="sub">36-page printable PDF + locked Google Sheets &amp; Excel budget, RSVP &amp; hidden-fee tracker.</div>
+      </div>
+      <span class="pill">$24.99</span>
+    </a>
+
+    <a class="card" href="/paycheck-kit?utm_source=linkhub&utm_medium=bio&utm_campaign=budget_2027">
+      <div>
+        <div class="title">2027 Budget, Bill &amp; Debt Payoff Planners</div>
+        <div class="sub">Track every paycheck, sinking fund &amp; debt snowball — printable + iPad ready.</div>
+      </div>
+      <span class="pill">From $9.99</span>
+    </a>
+
+    <a class="card" href="/all?utm_source=linkhub&utm_medium=bio&utm_campaign=ipad_adhd">
+      <div>
+        <div class="title">ADHD Daily Focus &amp; 972-Link iPad Planners</div>
+        <div class="sub">Low-overwhelm daily resets &amp; GoodNotes hyperlinked 2027 digital planners.</div>
+      </div>
+      <span class="pill">Browse All</span>
+    </a>
+
+    <a class="card" href="/all?utm_source=linkhub&utm_medium=bio&utm_campaign=full_store">
+      <div>
+        <div class="title">Shop All 60+ Instant Downloads on Payhip</div>
+        <div class="sub">Wedding, iPad, ADHD, Budget, Meal, Fitness &amp; Kids Activity Packs.</div>
+      </div>
+      <span class="pill">Open Store →</span>
+    </a>
+
+    <footer>
+      <p>Original designs by <strong>Wright Template Co.</strong> • Instant digital downloads via Stripe.</p>
+      <p style="margin-top:6px;">Privacy-first: zero cookies, zero ad trackers, aggregated link counts only.</p>
+    </footer>
+  </main>
+</body>
+</html>
