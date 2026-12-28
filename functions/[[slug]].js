@@ -13,9 +13,11 @@ const DESTINATION_URLS = {
   "wedding-bundle": "https://payhip.com/b/gz8K2",
   "wedding-sheet": "https://payhip.com/b/BUhLR",
 
-  // Wave 2 future spreadsheet kit fallbacks (routes to live related PDF planner today)
+  // Wave 2 future spreadsheet kit fallbacks (routes to live related PDF planner / storefront today)
   "paycheck-kit": "https://payhip.com/b/wAf3e",
+  "paycheck-sheet": "https://payhip.com/b/wAf3e",
   "bookkeeping-kit": "https://payhip.com/WrightTemplateCo",
+  "bookkeeping-sheet": "https://payhip.com/WrightTemplateCo",
 
   // Storefront
   "all": "https://payhip.com/WrightTemplateCo",

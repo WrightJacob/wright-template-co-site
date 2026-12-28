@@ -10,6 +10,8 @@
   <meta property="og:description" content="Estimate how much to set aside for Q1–Q4 taxes from Payhip, Etsy, Stripe, or freelance income — plus mileage &amp; home office estimates." />
   <meta property="og:url" content="https://wrighttemplateco.pages.dev/tax-calc/" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Free 1099 Quarterly Tax Reserve &amp; Mileage Calculator (2027)" />
+  <meta name="twitter:description" content="Estimate Q1–Q4 tax reserves, editable IRS mileage deductions, and simplified home office savings — no email required." />
   <link rel="canonical" href="https://wrighttemplateco.pages.dev/tax-calc/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <script type="application/ld+json">
@@ -94,6 +96,25 @@
     .cta-btn { display: inline-block; background: var(--white); color: var(--navy); font-weight: 800; font-size: 15px; padding: 13px 26px; border-radius: 999px; text-decoration: none; min-height: 46px; }
     .cta-secondary { display: block; margin-top: 12px; color: #E8F0F8; font-size: 13px; font-weight: 600; text-decoration: underline; }
     .disclaimer { margin-top: 18px; padding: 12px 14px; background: var(--ivory); border: 1px solid var(--border); border-radius: 12px; font-size: 12px; color: var(--muted); text-align: center; }
+
+    .tools-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 auto 16px; }
+    .tools-nav a { font-size: 12px; font-weight: 700; color: var(--navy); text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--white); }
+    .tools-nav a.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .dates-bar { margin-top: 16px; background: var(--white); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .dates-bar h3 { font-size: 13px; color: var(--navy); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+    .dates-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 640px) { .dates-grid { grid-template-columns: 1fr 1fr; } }
+    .date-pill { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 12px; }
+    .date-pill strong { display: block; color: var(--navy); font-size: 13px; }
+    .hint { font-size: 11px; color: var(--muted); margin: -7px 0 11px; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
+    .act-btn { appearance: none; border: 1.5px solid var(--navy); background: var(--white); color: var(--navy); font-weight: 700; font-size: 13px; padding: 10px 16px; border-radius: 999px; cursor: pointer; min-height: 42px; }
+    .act-btn:hover { background: var(--bg); }
+    @media print {
+      body { background: #fff !important; padding: 0 !important; }
+      .topbar, .tools-nav, .action-row, .cta-card { display: none !important; }
+      .panel, .dates-bar { box-shadow: none !important; border-color: #ccc !important; }
+    }
   </style>
 </head>
 <body>
@@ -101,6 +122,12 @@
     <nav class="topbar">
       <a href="/?utm_source=tax_calc&amp;utm_medium=nav">← Wright Template Co.</a>
       <a href="/bookkeeping-kit?utm_source=tax_calc&amp;utm_medium=nav&amp;utm_campaign=bookkeeping_kit">10-Tab 1099 Bookkeeping Kit →</a>
+    </nav>
+
+    <nav class="tools-nav" aria-label="Free calculators">
+      <a href="/wedding-calc/?utm_source=tax_calc&amp;utm_medium=cross_nav">Wedding Fee Calc</a>
+      <a href="/paycheck-calc/?utm_source=tax_calc&amp;utm_medium=cross_nav">Paycheck &amp; Debt Calc</a>
+      <a class="active" href="/tax-calc/" aria-current="page">1099 Tax Calc</a>
     </nav>
 
     <header class="hero">
@@ -122,8 +149,9 @@
         </div>
         <div class="two-col">
           <div><label for="miles">Annual Business Miles</label><input id="miles" type="number" min="0" step="50" value="1200" /></div>
-          <div><label for="mileRate">IRS Mileage Rate ($/mi, Editable)</label><input id="mileRate" type="number" min="0" step="0.01" value="0.70" /></div>
+          <div><label for="mileRate">IRS Mileage Rate ($/mi)</label><input id="mileRate" type="number" min="0" step="0.01" value="0.70" /></div>
         </div>
+        <p class="hint">Verify the official 2027 standard business mileage rate on irs.gov before filing.</p>
         <label for="hoSqFt">Exclusive Home Office Sq Ft (max 300 simplified @ $5/sq ft)</label>
         <input id="hoSqFt" type="number" min="0" max="300" step="10" value="140" />
       </div>
@@ -145,6 +173,23 @@
         </ul>
       </div>
     </section>
+
+
+    <section class="dates-bar" aria-label="2027 to 2028 estimated quarterly tax dates">
+      <h3>Typical 2027–2028 Federal Estimated Tax Due Dates (Verify w/ IRS or CPA)</h3>
+      <div class="dates-grid">
+        <div class="date-pill"><strong>Q1 2027</strong>Apr 15, 2027</div>
+        <div class="date-pill"><strong>Q2 2027</strong>Jun 15, 2027</div>
+        <div class="date-pill"><strong>Q3 2027</strong>Sep 15, 2027</div>
+        <div class="date-pill"><strong>Q4 2027</strong>Jan 18, 2028*</div>
+      </div>
+      <p style="font-size:11px; color:var(--muted); margin-top:8px;">*Jan 15, 2028 falls on Saturday and Mon Jan 17 is MLK Jr. Day, so federal deadline shifts to the next business day (Tue Jan 18, 2028). Confirm state deadlines separately.</p>
+    </section>
+
+    <div class="action-row">
+      <button type="button" class="act-btn" id="btnCopyTax">Copy Estimate Summary</button>
+      <button type="button" class="act-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
 
     <section class="cta-card">
       <h3 id="ctaHead">Track Every Payout, Receipt, Mile &amp; Invoice in One CPA-Ready Sheet</h3>
@@ -191,6 +236,28 @@
     }
     ["grossInc", "platFees", "bizExp", "reservePct", "miles", "mileRate", "hoSqFt"].forEach((id) => {
       document.getElementById(id).addEventListener("input", calc);
+    });
+
+    document.getElementById("btnCopyTax").addEventListener("click", async () => {
+      const btn = document.getElementById("btnCopyTax");
+      const text = [
+        "Wright Template Co. — 2027 1099 Tax Reserve Estimate",
+        `Suggested Quarterly Set-Aside: ${document.getElementById("outQtrReserve").textContent} (${document.getElementById("outAnnualReserve").textContent})`,
+        `Net Income (after fees): ${document.getElementById("outNetInc").textContent}`,
+        `Mileage Deduction: ${document.getElementById("outMileDed").textContent} | Simplified Home Office: ${document.getElementById("outHoDed").textContent}`,
+        `Est. Net Taxable Profit: ${document.getElementById("outProfit").textContent}`,
+        `Est. After-Tax Take-Home: ${document.getElementById("outTakeHome").textContent}`,
+        `Est. Tax Savings from Deductions: ${document.getElementById("outTaxSaved").textContent}`,
+        "Calculator: https://wrighttemplateco.pages.dev/tax-calc/",
+        "(Organizational estimate only — not tax, accounting, or legal advice.)"
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Copied! ✓";
+        setTimeout(() => { btn.textContent = "Copy Estimate Summary"; }, 2200);
+      } catch {
+        btn.textContent = "Use Print / Save PDF";
+      }
     });
     calc();
   </script>

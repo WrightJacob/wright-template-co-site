@@ -13,9 +13,16 @@ $0/month Cloudflare Pages site hosting:
 4. Click **Save and Deploy** → live on `wrighttemplateco.pages.dev` (optionally bind `wrighttemplateco.com` later).
 5. *(Optional for click counts)*: Bind a free Workers KV namespace named `CLICK_METRICS` under **Settings → Functions → KV namespace bindings**.
 
-## Live & Pending Payhip URL Swaps
-In `functions/[[slug]].js`:
+## Pending Live Payhip URL Swaps
+Update `DESTINATION_URLS` in `functions/[[slug]].js` as soon as new SKUs publish:
 - `wedding-bundle` → `https://payhip.com/b/gz8K2` (**LIVE** — `$24.99` Floral Wedding Hybrid Bundle)
 - `wedding-sheet` → `https://payhip.com/b/BUhLR` (**LIVE** — `$19.00` Auto-Calculating Wedding Spreadsheet)
-- `paycheck-kit` → Wave 2A Paycheck & Debt Spreadsheet Kit (currently routes to live PDF budget planner `wAf3e`)
-- `bookkeeping-kit` → Wave 2B Small-Business Bookkeeping Kit (pending live `/b/...` URL)
+- `paycheck-kit` → `$24.99` Wave 2A Paycheck & Debt Hybrid Bundle (currently routes to live PDF budget planner `wAf3e`)
+- `paycheck-sheet` → `$19.00` Wave 2A Standalone 10-Tab Spreadsheet (currently routes to `wAf3e`)
+- `bookkeeping-kit` → `$29.99` Wave 2B 1099 Bookkeeping & Tax Prep Kit
+- `bookkeeping-sheet` → `$22.00` Wave 2B Standalone 10-Tab Bookkeeping Spreadsheet
+
+## Live Free SEO Calculator Tools
+- `/wedding-calc/` — Hidden Venue Fees, Stacked Compound Tax, Bar/Ice, Catering Savings & Cash Tip Envelopes
+- `/paycheck-calc/` — Biweekly 50/30/20 Split (3-Paycheck Bonus Alert), Debt Snowball vs. Avalanche & Subscription Audit
+- `/tax-calc/` — 1099 Quarterly Tax Reserve, Editable IRS Mileage Rate & Simplified Home Office Estimator

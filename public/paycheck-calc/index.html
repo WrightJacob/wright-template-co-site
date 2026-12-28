@@ -10,6 +10,8 @@
   <meta property="og:description" content="Find your exact debt-free month, interest saved, biweekly 3-paycheck bonus months, and annual subscription savings in 60 seconds — zero email required." />
   <meta property="og:url" content="https://wrighttemplateco.pages.dev/paycheck-calc/" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Free 2027 Paycheck Budget &amp; Debt Snowball Calculator" />
+  <meta name="twitter:description" content="50/30/20 biweekly paycheck plan, Debt Snowball vs. Avalanche simulator, and subscription bleed audit — zero email required." />
   <link rel="canonical" href="https://wrighttemplateco.pages.dev/paycheck-calc/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <script type="application/ld+json">
@@ -94,9 +96,9 @@
     label { display: block; font-size: 12.6px; font-weight: 600; margin-bottom: 4px; }
     input[type="number"], select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--mint); font-size: 15px; color: var(--ink); margin-bottom: 11px; min-height: 44px; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .debt-row { display: grid; grid-template-columns: 1.4fr 1fr 0.8fr 0.9fr; gap: 6px; margin-bottom: 8px; }
+    .debt-row { display: grid; grid-template-columns: 1.2fr 1fr 0.95fr 0.9fr; gap: 6px; margin-bottom: 8px; }
     .debt-row input { margin-bottom: 0; font-size: 13px; padding: 8px; min-height: 38px; }
-    .debt-hdr { display: grid; grid-template-columns: 1.4fr 1fr 0.8fr 0.9fr; gap: 6px; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .debt-hdr { display: grid; grid-template-columns: 1.2fr 1fr 0.95fr 0.9fr; gap: 6px; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
     .kpi-box { border-radius: 12px; padding: 14px; margin-bottom: 14px; background: var(--green-bg); border: 1.5px solid #BCE0C6; }
     .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--green-fg); text-transform: uppercase; letter-spacing: 0.05em; }
     .kpi-val { font-size: 30px; font-weight: 800; color: var(--green-fg); line-height: 1.1; margin: 2px 0; }
@@ -113,6 +115,20 @@
     .cta-btn { display: inline-block; background: var(--white); color: var(--forest); font-weight: 800; font-size: 15px; padding: 13px 26px; border-radius: 999px; text-decoration: none; min-height: 46px; }
     .cta-secondary { display: block; margin-top: 12px; color: #EEF5F0; font-size: 13px; font-weight: 600; text-decoration: underline; }
     .note { text-align: center; margin-top: 18px; font-size: 12px; color: var(--muted); }
+
+    .tools-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 auto 16px; }
+    .tools-nav a { font-size: 12px; font-weight: 700; color: var(--forest); text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--white); }
+    .tools-nav a.active { background: var(--forest); color: var(--white); border-color: var(--forest); }
+    .split-warn { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #FCE8E6; border: 1px solid #F1B7B2; color: #9E1C1C; font-size: 12px; font-weight: 600; display: none; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
+    .act-btn { appearance: none; border: 1.5px solid var(--forest); background: var(--white); color: var(--forest); font-weight: 700; font-size: 13px; padding: 10px 16px; border-radius: 999px; cursor: pointer; min-height: 42px; }
+    .act-btn:hover { background: var(--mint); }
+    @media print {
+      body { background: #fff !important; padding: 0 !important; }
+      .topbar, .tools-nav, .tabs, .action-row, .cta-card { display: none !important; }
+      .tab-panel { display: block !important; margin-bottom: 18px; page-break-inside: avoid; }
+      .panel { box-shadow: none !important; border-color: #ccc !important; }
+    }
   </style>
 </head>
 <body>
@@ -120,6 +136,12 @@
     <nav class="topbar">
       <a href="/?utm_source=paycheck_calc&amp;utm_medium=nav">← Wright Template Co.</a>
       <a href="/budget-2027?utm_source=paycheck_calc&amp;utm_medium=nav&amp;utm_campaign=budget_2027">Shop 2027 Budget Planner ($9.99) →</a>
+    </nav>
+
+    <nav class="tools-nav" aria-label="Free calculators">
+      <a href="/wedding-calc/?utm_source=paycheck_calc&amp;utm_medium=cross_nav">Wedding Fee Calc</a>
+      <a class="active" href="/paycheck-calc/" aria-current="page">Paycheck &amp; Debt Calc</a>
+      <a href="/tax-calc/?utm_source=paycheck_calc&amp;utm_medium=cross_nav">1099 Tax Calc</a>
     </nav>
 
     <header class="hero">
@@ -167,6 +189,7 @@
             <li><span>Savings &amp; Debt Payoff</span><strong id="outSave">$960/mo</strong></li>
             <li><span>Per-Paycheck Needs / Wants / Save</span><strong id="outPerCheck">$1,200 / $720 / $480</strong></li>
           </ul>
+          <div class="split-warn" id="splitWarn" role="status"></div>
           <div class="gold-box" id="magicBox">Biweekly Bonus: You get TWO 3-paycheck months in 2027 — an extra $4,800/yr to send straight to debt or savings!</div>
         </div>
       </div>
@@ -225,6 +248,11 @@
       </div>
     </section>
 
+    <div class="action-row">
+      <button type="button" class="act-btn" id="btnCopyPlan">Copy Estimate Summary</button>
+      <button type="button" class="act-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
     <section class="cta-card">
       <h3 id="ctaTitle">Start 2027 Knowing Where Every Dollar Goes</h3>
       <p>Grab our <strong>2027 Budget, Bill &amp; Debt-Payoff Planner (3 Aesthetic Editions)</strong> right now — track every bill, sinking fund &amp; debt snowball cleanly with zero spreadsheet overwhelm.</p>
@@ -262,6 +290,14 @@
       document.getElementById("outWants").textContent = `${fmt(baseMo * pW)}/mo`;
       document.getElementById("outSave").textContent = `${fmt(baseMo * pS)}/mo`;
       document.getElementById("outPerCheck").textContent = `${fmt(amt * pN)} / ${fmt(amt * pW)} / ${fmt(amt * pS)}`;
+      const pctSum = Math.round((pN + pW + pS) * 100);
+      const warn = document.getElementById("splitWarn");
+      if (pctSum !== 100) {
+        warn.style.display = "block";
+        warn.textContent = `Heads up: Needs + Wants + Savings currently totals ${pctSum}% (adjust to 100% for zero-based budgeting).`;
+      } else {
+        warn.style.display = "none";
+      }
       document.getElementById("magicBox").textContent = extraChecks > 0
         ? `Bonus Paycheck Alert: ${freq} paychecks/yr means ${extraChecks} extra paychecks = ${fmt(amt * extraChecks)}/yr straight to debt or savings!`
         : "Tip: Direct any tax refunds, bonuses, or side income directly into your Debt Snowball.";
@@ -339,6 +375,27 @@
     });
     document.querySelectorAll("#panel-debt input").forEach((el) => el.addEventListener("input", calcDebt));
     document.querySelectorAll(".sub-cb").forEach((el) => el.addEventListener("change", calcSubs));
+
+    document.getElementById("btnCopyPlan").addEventListener("click", async () => {
+      const btn = document.getElementById("btnCopyPlan");
+      const text = [
+        "Wright Template Co. — 2027 Paycheck & Debt Plan Estimate",
+        `Base Monthly Take-Home: ${document.getElementById("outBaseMo").textContent} (${document.getElementById("outAnnual").textContent})`,
+        `Needs / Wants / Save: ${document.getElementById("outNeeds").textContent} | ${document.getElementById("outWants").textContent} | ${document.getElementById("outSave").textContent}`,
+        `Debt Total: ${document.getElementById("outDebtBal").textContent} | Snowball: ${document.getElementById("outSnow").textContent} | Avalanche: ${document.getElementById("outAval").textContent}`,
+        `Interest Saved (vs. mins): ${document.getElementById("outIntSaved").textContent} (${document.getElementById("outMoSaved").textContent})`,
+        `Subscription Bleed Found: ${document.getElementById("outSubYr").textContent}`,
+        "Calculator: https://wrighttemplateco.pages.dev/paycheck-calc/",
+        "(Planning estimate only — not financial advice.)"
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Copied! ✓";
+        setTimeout(() => { btn.textContent = "Copy Estimate Summary"; }, 2200);
+      } catch {
+        btn.textContent = "Use Print / Save PDF";
+      }
+    });
     calcSplit();
     calcDebt();
     calcSubs();
