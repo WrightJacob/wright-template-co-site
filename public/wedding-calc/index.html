@@ -3,8 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Wedding Hidden-Fee, Stacked Tax &amp; Bar Calculator — Wright Template Co.</title>
-  <meta name="description" content="Calculate hidden wedding venue service charges (18-25%), stacked compound sales tax, ice pounds, bartenders, and champagne bottles in 30 seconds." />
+  <title>Free Wedding Hidden-Fee, Bar, Catering &amp; Tip Calculator — Wright Template Co.</title>
+  <meta name="description" content="Free instant wedding cost calculator: uncover 18–25% venue service charges, stacked compound tax, kids &amp; vendor meal savings, bar/ice/champagne counts, and cash tipping envelopes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Wedding Hidden-Fee, Bar, Catering &amp; Tip Calculator" />
+  <meta property="og:description" content="See your true venue + catering total in 30 seconds — including stacked compound tax, bar ice counts, kids/vendor plate savings, and cash tipping envelopes." />
+  <meta property="og:url" content="https://wrighttemplateco.pages.dev/wedding-calc/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Free Wedding Hidden-Fee &amp; Bar Calculator" />
+  <meta name="twitter:description" content="Catch $2,000–$8,000 in venue service charges, stacked tax, catering overcharges, and tip envelopes before signing." />
+  <link rel="canonical" href="https://wrighttemplateco.pages.dev/wedding-calc/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Wedding Hidden-Fee, Bar, Catering & Tip Calculator",
+          "url": "https://wrighttemplateco.pages.dev/wedding-calc/",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "All",
+          "browserRequirements": "Requires JavaScript",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Wright Template Co."
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is stacked compound tax on a wedding venue contract?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In many states and venues, sales tax applies not only to your base food and venue fee, but also to the mandatory 18%–25% service or administrative charge. That tax-on-top-of-fee effect can quietly add hundreds to thousands of dollars to your invoice."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How much ice do you need for a 100-guest wedding?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Plan for roughly 1.25 lbs of ice per guest for indoor receptions (about 125 lbs for 100 guests) and 2.0 lbs per guest for warm or outdoor receptions (about 200 lbs for 100 guests) to chill drinks and serve cocktails."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Should you pay full adult catering prices for kids and working vendors?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Usually no. Most caterers offer discounted children's meals and vendor meals (often $25–$55 per plate vs. $100–$175 for adults), so separating adult, child, highchair, and working vendor counts before submitting your final headcount can save over $1,000."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do you estimate wedding vendor tipping cash envelopes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Common planning norms include $50–$150 per photographer, DJ, or coordinator, 15%–20% for hair and makeup, $20–$50 per catering server or bartender if gratuity is not included in your service charge, and $50–$100 for officiants and drivers. Always check contracts first to avoid double-tipping."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
   <style>
     :root {
       --berry: #8E1B47;
@@ -17,36 +87,93 @@
       --border: #E6C7D0;
       --white: #FFFFFF;
       --red-bg: #FCE8E6;
-      --red-fg: #C5221F;
+      --red-fg: #A50E0E;
       --green-bg: #E6F4EA;
       --green-fg: #137333;
+      --amber: #C97A16;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: linear-gradient(180deg, var(--blush) 0%, var(--ivory) 100%);
       color: var(--ink);
-      padding: 24px 16px 56px;
       line-height: 1.5;
+      padding: 20px 16px 96px;
     }
-    .wrap { max-width: 780px; margin: 0 auto; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: 13px; }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
     .topbar a { color: var(--berry); text-decoration: none; font-weight: 700; }
-    .hero { text-align: center; margin-bottom: 24px; }
-    .hero h1 { font-size: 28px; color: var(--berry); letter-spacing: -0.02em; margin-bottom: 8px; }
-    .hero p { color: var(--muted); font-size: 15px; max-width: 600px; margin: 0 auto; }
+    .hero { text-align: center; margin-bottom: 18px; }
+    .eyebrow {
+      display: inline-block;
+      background: var(--white);
+      color: var(--berry);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: clamp(24px, 4.2vw, 35px); color: var(--berry); letter-spacing: -0.02em; margin-bottom: 8px; line-height: 1.15; }
+    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto; font-size: 15px; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+    }
+    .tab-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--plum);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 11px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--berry);
+      color: var(--white);
+      box-shadow: 0 3px 10px rgba(142, 27, 71, 0.22);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .tabs { grid-template-columns: 1fr; }
+    }
     .panel {
       background: var(--white);
       border: 1.5px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 20px;
-      box-shadow: 0 4px 18px rgba(142, 27, 71, 0.06);
+      box-shadow: 0 6px 20px rgba(142, 27, 71, 0.06);
     }
-    .panel h2 { font-size: 16px; color: var(--plum); margin-bottom: 14px; border-bottom: 1px solid var(--blush); padding-bottom: 8px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
-    input[type="number"], select {
+    .panel h2 { font-size: 16.5px; color: var(--plum); margin-bottom: 14px; }
+    label { display: block; font-size: 12.8px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
+    input[type="number"] {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
@@ -54,46 +181,105 @@
       background: var(--blush);
       font-size: 15px;
       color: var(--ink);
-      margin-bottom: 12px;
+      margin-bottom: 11px;
+      min-height: 44px;
     }
+    input[type="number"]:focus { outline: 2px solid var(--berry); border-color: var(--berry); background: var(--white); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .check-row {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
-      margin-bottom: 12px;
-      font-size: 13px;
+      margin-bottom: 11px;
+      font-size: 12.8px;
       font-weight: 600;
+      cursor: pointer;
     }
-    .shock-box {
-      background: var(--red-bg);
-      border: 1.5px solid #F4C7C3;
+    .check-row input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--berry); }
+
+    .shock-box, .save-box {
       border-radius: 12px;
       padding: 14px;
       margin-bottom: 14px;
     }
-    .shock-label { font-size: 12px; font-weight: 700; color: var(--red-fg); text-transform: uppercase; letter-spacing: 0.05em; }
-    .shock-val { font-size: 28px; font-weight: 800; color: var(--red-fg); margin: 2px 0; }
+    .shock-box { background: var(--red-bg); border: 1.5px solid #F4C7C3; }
+    .shock-label { font-size: 11.5px; font-weight: 700; color: var(--red-fg); text-transform: uppercase; letter-spacing: 0.05em; }
+    .shock-val { font-size: 30px; font-weight: 800; color: var(--red-fg); margin: 2px 0; line-height: 1.1; }
     .shock-sub { font-size: 12.5px; color: #7A1C19; }
+
+    .save-box { background: var(--green-bg); border: 1.5px solid #BCE0C6; }
+    .save-label { font-size: 11.5px; font-weight: 700; color: var(--green-fg); text-transform: uppercase; letter-spacing: 0.05em; }
+    .save-val { font-size: 30px; font-weight: 800; color: var(--green-fg); margin: 2px 0; line-height: 1.1; }
+    .save-sub { font-size: 12.5px; color: #0F5223; }
+
+    .bar-wrap { margin: 10px 0 14px; }
+    .bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #EEE;
+      margin-bottom: 6px;
+    }
+    .bar-seg-base { background: var(--plum); }
+    .bar-seg-svc { background: var(--rose); }
+    .bar-seg-tax { background: var(--red-fg); }
+    .bar-seg-ext { background: var(--amber); }
+    .bar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 11.2px;
+      color: var(--muted);
+    }
+    .leg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
     .stat-list { list-style: none; }
     .stat-list li {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 10px;
       padding: 8px 0;
       border-bottom: 1px solid #F1EAEC;
-      font-size: 14px;
+      font-size: 13.5px;
     }
-    .stat-list li strong { color: var(--berry); }
+    .stat-list li strong { color: var(--berry); text-align: right; white-space: nowrap; }
+    .stat-list li.highlight strong { color: var(--green-fg); }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .util-btn {
+      flex: 1 1 150px;
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--blush);
+      color: var(--plum);
+      font-weight: 700;
+      font-size: 12.8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .util-btn:hover { border-color: var(--berry); background: var(--white); }
+    .copy-feedback { font-size: 12px; color: var(--green-fg); font-weight: 600; min-height: 18px; margin-top: 6px; text-align: center; }
+
     .cta-card {
       margin-top: 22px;
       background: linear-gradient(135deg, var(--berry) 0%, var(--plum) 100%);
       color: var(--white);
-      border-radius: 18px;
-      padding: 24px;
+      border-radius: 20px;
+      padding: 26px 22px;
       text-align: center;
-      box-shadow: 0 10px 28px rgba(142, 27, 71, 0.22);
+      box-shadow: 0 12px 28px rgba(142, 27, 71, 0.22);
     }
-    .cta-card h3 { font-size: 21px; margin-bottom: 8px; }
-    .cta-card p { font-size: 14.5px; color: #F9DCE5; max-width: 580px; margin: 0 auto 16px; }
+    .cta-card h3 { font-size: clamp(19px, 3vw, 23px); margin-bottom: 8px; line-height: 1.25; }
+    .cta-card p { font-size: 14.2px; color: #F9DCE5; max-width: 600px; margin: 0 auto 16px; }
     .cta-btn {
       display: inline-block;
       background: var(--white);
@@ -103,98 +289,414 @@
       padding: 13px 26px;
       border-radius: 999px;
       text-decoration: none;
+      min-height: 46px;
     }
     .cta-btn:hover { background: var(--blush); }
+    .cta-secondary {
+      display: block;
+      margin-top: 12px;
+      color: #FDE7EE;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .value-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 12px;
+      font-size: 12px;
+      color: #FCE6ED;
+      margin-bottom: 16px;
+    }
+    .faq { margin-top: 24px; }
+    .faq h2 { font-size: 17px; color: var(--plum); margin-bottom: 10px; }
+    details {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-bottom: 8px;
+    }
+    summary { font-weight: 700; font-size: 13.8px; color: var(--ink); cursor: pointer; }
+    details p { font-size: 13.2px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
     .note { text-align: center; margin-top: 18px; font-size: 12px; color: var(--muted); }
+
+    .sticky-mobile-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1.5px solid var(--border);
+      padding: 10px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 40;
+      box-shadow: 0 -4px 16px rgba(142, 27, 71, 0.08);
+    }
+    .sticky-mobile-cta .s-text { font-size: 12.2px; font-weight: 700; color: var(--plum); line-height: 1.25; }
+    .sticky-mobile-cta .s-btn {
+      flex-shrink: 0;
+      background: var(--berry);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 10px 15px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    @media (max-width: 720px) {
+      .sticky-mobile-cta { display: flex; }
+    }
+    @media print {
+      body { background: #fff; padding: 10px; }
+      .topbar, .tabs, .action-row, .cta-card, .sticky-mobile-cta, .faq { display: none !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; margin-bottom: 16px; }
+      .panel { box-shadow: none; border-color: #ccc; }
+    }
+
+    .tools-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 auto 14px; }
+    .tools-nav a { font-size: 12px; font-weight: 700; color: var(--berry); text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--white); }
+    .tools-nav a.active { background: var(--berry); color: var(--white); border-color: var(--berry); }
+    @media print { .tools-nav { display: none !important; } }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <nav class="topbar">
-      <a href="/">← Wright Template Co.</a>
-      <a href="/wedding-bundle?utm_source=wedding_calc&utm_medium=nav&utm_campaign=wedding_hybrid">Get the Full 10-Tab Tracker ($24.99) →</a>
+    <nav class="topbar" aria-label="Primary navigation">
+      <a href="/?utm_source=wedding_calc&amp;utm_medium=nav">← Wright Template Co.</a>
+      <a href="/wedding-bundle?utm_source=wedding_calc&amp;utm_medium=nav&amp;utm_campaign=wedding_hybrid">Get 10-Tab Bundle ($24.99) →</a>
+    </nav>
+
+    <nav class="tools-nav" aria-label="Free calculators">
+      <a class="active" href="/wedding-calc/" aria-current="page">Wedding Fee Calc</a>
+      <a href="/paycheck-calc/?utm_source=wedding_calc&amp;utm_medium=cross_nav">Paycheck &amp; Debt Calc</a>
+      <a href="/tax-calc/?utm_source=wedding_calc&amp;utm_medium=cross_nav">1099 Tax Calc</a>
     </nav>
 
     <header class="hero">
-      <h1>Free Wedding Hidden-Fee &amp; Bar Calculator</h1>
-      <p>Most couples get hit with $2,000–$5,000 in venue service charges, stacked compound tax, gratuities, and bar shortages. Check your real total in 30 seconds.</p>
+      <div class="eyebrow">100% Free • No Email Required • Browser-Side Only</div>
+      <h1>Free Wedding Hidden-Fee, Bar, Catering &amp; Tip Calculator</h1>
+      <p>Catch 18–25% venue charges, stacked compound tax, adult-rate overcharges for kids &amp; vendors, and day-of tipping cash in under 60 seconds.</p>
     </header>
 
-    <section class="grid">
-      <div class="panel">
-        <h2>1. Enter Your Wedding Quotes</h2>
-        <label for="baseQuote">Venue + Catering Base Quote ($)</label>
-        <input id="baseQuote" type="number" min="0" step="500" value="15000" />
+    <div class="tabs" role="tablist" aria-label="Wedding calculator tools">
+      <button class="tab-btn" role="tab" id="tab-fees" aria-selected="true" aria-controls="panel-fees" data-tab="fees">1. Hidden Fees &amp; Bar</button>
+      <button class="tab-btn" role="tab" id="tab-catering" aria-selected="false" aria-controls="panel-catering" data-tab="catering">2. Kids &amp; Vendor Meals</button>
+      <button class="tab-btn" role="tab" id="tab-tips" aria-selected="false" aria-controls="panel-tips" data-tab="tips">3. Cash Tip Envelopes</button>
+    </div>
 
-        <label for="servicePct">Venue Service / Admin Charge (%)</label>
-        <input id="servicePct" type="number" min="0" max="40" step="1" value="22" />
+    <!-- TAB 1: HIDDEN FEES & BAR -->
+    <section class="tab-panel active" id="panel-fees" role="tabpanel" aria-labelledby="tab-fees">
+      <div class="grid">
+        <div class="panel">
+          <h2>1. Enter Your Venue &amp; Bar Quotes</h2>
+          <label for="baseQuote">Venue + Catering Base Quote ($)</label>
+          <input id="baseQuote" type="number" min="0" step="500" value="15000" />
 
-        <label for="taxPct">Local Sales Tax (%)</label>
-        <input id="taxPct" type="number" min="0" max="20" step="0.25" value="8" />
+          <div class="two-col">
+            <div>
+              <label for="servicePct">Service / Admin Charge (%)</label>
+              <input id="servicePct" type="number" min="0" max="40" step="1" value="22" />
+            </div>
+            <div>
+              <label for="taxPct">Local Sales Tax (%)</label>
+              <input id="taxPct" type="number" min="0" max="20" step="0.25" value="8" />
+            </div>
+          </div>
 
-        <label class="check-row">
-          <input id="compoundTax" type="checkbox" checked />
-          Stacked Compound Tax (taxes Base + Service Charge)
-        </label>
+          <label class="check-row">
+            <input id="compoundTax" type="checkbox" checked />
+            <span>Stacked Compound Tax (taxes Base + Service Charge)</span>
+          </label>
+          <label class="check-row">
+            <input id="includeExtras" type="checkbox" />
+            <span>Include Cake Cutting ($3/guest) + 3% Credit Card Fee in total</span>
+          </label>
 
-        <label for="guests">Drinking Adult Guests</label>
-        <input id="guests" type="number" min="10" max="500" step="5" value="100" />
+          <div class="two-col">
+            <div>
+              <label for="guests">Drinking Adult Guests</label>
+              <input id="guests" type="number" min="1" max="600" step="5" value="100" />
+            </div>
+            <div>
+              <label for="hours">Reception Hours</label>
+              <input id="hours" type="number" min="1" max="12" step="0.5" value="5" />
+            </div>
+          </div>
 
-        <label for="hours">Reception Hours</label>
-        <input id="hours" type="number" min="2" max="10" step="0.5" value="5" />
-
-        <label class="check-row">
-          <input id="warmOutdoor" type="checkbox" />
-          Outdoor / Warm Weather Reception (needs 2.0 lbs ice/guest)
-        </label>
-      </div>
-
-      <div class="panel">
-        <h2>2. Your True Out-of-Pocket Reality</h2>
-        <div class="shock-box">
-          <div class="shock-label">Hidden Fee + Tax Shock</div>
-          <div class="shock-val" id="shockTotal">+$4,764</div>
-          <div class="shock-sub" id="trueTotalLine">True Venue + Catering Total: $19,764 (vs. $15,000 base quote)</div>
+          <label class="check-row">
+            <input id="warmOutdoor" type="checkbox" />
+            <span>Outdoor / Warm Weather (2.0 lbs ice/guest instead of 1.25 lbs)</span>
+          </label>
         </div>
 
-        <ul class="stat-list">
-          <li><span>Service / Admin Charge</span><strong id="outService">$3,300</strong></li>
-          <li><span>Sales Tax (incl. compound effect)</span><strong id="outTax">$1,464</strong></li>
-          <li><span>Est. Cake Cutting ($3/guest) + 3% CC Risk</span><strong id="outExtras">$750</strong></li>
-          <li><span>Estimated Total Drinks Needed</span><strong id="outDrinks">600 drinks</strong></li>
-          <li><span>Wine / Beer / Liquor Split</span><strong id="outBar">54 wine · 192 beer · 9 liquor</strong></li>
-          <li><span>Ice Needed</span><strong id="outIce">125 lbs</strong></li>
-          <li><span>Bartenders Needed (1:50 cocktail)</span><strong id="outBartenders">2 bartenders</strong></li>
-          <li><span>Champagne Toast Bottles</span><strong id="outChampagne">19 bottles</strong></li>
-        </ul>
+        <div class="panel">
+          <h2>2. Your True Out-of-Pocket Reality</h2>
+          <div class="shock-box">
+            <div class="shock-label">Hidden Fee + Tax Shock</div>
+            <div class="shock-val" id="shockTotal">+$4,764</div>
+            <div class="shock-sub" id="trueTotalLine">True Total: $19,764 (vs. $15,000 base quote)</div>
+          </div>
+
+          <div class="bar-wrap" aria-label="Cost breakdown visual">
+            <div class="bar">
+              <div class="bar-seg-base" id="segBase" style="width:76%"></div>
+              <div class="bar-seg-svc" id="segSvc" style="width:17%"></div>
+              <div class="bar-seg-tax" id="segTax" style="width:7%"></div>
+              <div class="bar-seg-ext" id="segExt" style="width:0%"></div>
+            </div>
+            <div class="bar-legend">
+              <span><i class="leg-dot" style="background:var(--plum)"></i>Base</span>
+              <span><i class="leg-dot" style="background:var(--rose)"></i>Service</span>
+              <span><i class="leg-dot" style="background:var(--red-fg)"></i>Tax</span>
+              <span><i class="leg-dot" style="background:var(--amber)"></i>Optional Fees</span>
+            </div>
+          </div>
+
+          <ul class="stat-list">
+            <li><span>Service / Admin Charge</span><strong id="outService">$3,300</strong></li>
+            <li><span>Sales Tax (compound effect: <span id="outCompoundDiff">$264</span>)</span><strong id="outTax">$1,464</strong></li>
+            <li><span id="extrasLabel">Optional Cake Cutting + 3% CC Fee</span><strong id="outExtras">$750</strong></li>
+            <li><span>Total Drinks Needed</span><strong id="outDrinks">600 drinks</strong></li>
+            <li><span>Wine / Beer / Liquor Split</span><strong id="outBar">54 wine · 192 beer · 9 liquor</strong></li>
+            <li><span>Ice Needed</span><strong id="outIce">125 lbs</strong></li>
+            <li><span>Bartenders Needed (1:50)</span><strong id="outBartenders">2 bartenders</strong></li>
+            <li><span>Champagne Toast Bottles</span><strong id="outChampagne">19 bottles</strong></li>
+          </ul>
+
+          <div class="action-row">
+            <button type="button" class="util-btn" id="copySummaryBtn">Copy Estimate for Fianc&eacute;</button>
+            <button type="button" class="util-btn" id="printBtn">Print / Save PDF</button>
+          </div>
+          <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CATERING SPLIT -->
+    <section class="tab-panel" id="panel-catering" role="tabpanel" aria-labelledby="tab-catering">
+      <div class="grid">
+        <div class="panel">
+          <h2>Separate Adults, Kids &amp; Vendors</h2>
+          <div class="two-col">
+            <div>
+              <label for="adultCount">Adult Guests</label>
+              <input id="adultCount" type="number" min="0" max="600" value="95" />
+            </div>
+            <div>
+              <label for="adultPrice">Adult Plate ($)</label>
+              <input id="adultPrice" type="number" min="0" step="5" value="130" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div>
+              <label for="childCount">Kids (Ages 3–12)</label>
+              <input id="childCount" type="number" min="0" max="200" value="12" />
+            </div>
+            <div>
+              <label for="childPrice">Kids Plate ($)</label>
+              <input id="childPrice" type="number" min="0" step="5" value="40" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div>
+              <label for="vendorCount">Working Vendor Meals</label>
+              <input id="vendorCount" type="number" min="0" max="50" value="8" />
+            </div>
+            <div>
+              <label for="vendorPrice">Vendor Meal ($)</label>
+              <input id="vendorPrice" type="number" min="0" step="5" value="45" />
+            </div>
+          </div>
+          <label for="highchairCount">Toddlers / Highchairs (No Plate Needed)</label>
+          <input id="highchairCount" type="number" min="0" max="50" value="3" />
+        </div>
+
+        <div class="panel">
+          <h2>Your Catering Savings vs. Flat Adult Billing</h2>
+          <div class="save-box">
+            <div class="save-label">Estimated Catering Overcharge Avoided</div>
+            <div class="save-val" id="caterSavings">$1,760</div>
+            <div class="save-sub" id="caterSub">Proper split: $13,190 vs. $14,950 if billed at adult rate</div>
+          </div>
+          <ul class="stat-list">
+            <li><span>Total Seated Chairs Needed</span><strong id="outChairs">107 chairs</strong></li>
+            <li><span>Adult Caterer Plates</span><strong id="outAdultTot">$12,350 (95)</strong></li>
+            <li><span>Kids Caterer Plates</span><strong id="outChildTot">$480 (12)</strong></li>
+            <li><span>Working Vendor Meals</span><strong id="outVendorTot">$360 (8)</strong></li>
+            <li><span>Highchairs (Excluded from plates)</span><strong id="outHighchair">3 highchairs</strong></li>
+            <li class="highlight"><span>ROI vs. $24.99 Full Bundle</span><strong id="outRoi">70× paid for</strong></li>
+          </ul>
+          <p style="font-size:12.5px; color:var(--muted); margin-top:12px;">Our 10-tab spreadsheet separates Adults, Children, Highchairs &amp; Working Vendors automatically and alerts you when any Table 1–25 goes over capacity.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DAY-OF TIPPING CASH -->
+    <section class="tab-panel" id="panel-tips" role="tabpanel" aria-labelledby="tab-tips">
+      <div class="grid">
+        <div class="panel">
+          <h2>Day-Of Vendor Tipping Cash Envelopes</h2>
+          <p style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">Set any role to $0 if gratuity is already included in your contract or they own the studio.</p>
+          <div class="two-col">
+            <div>
+              <label for="tipCoord">Coordinator ($)</label>
+              <input id="tipCoord" type="number" min="0" step="25" value="150" />
+            </div>
+            <div>
+              <label for="tipPhoto">Photo + 2nd Shooter ($)</label>
+              <input id="tipPhoto" type="number" min="0" step="25" value="200" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div>
+              <label for="tipDj">DJ / Band Crew ($)</label>
+              <input id="tipDj" type="number" min="0" step="25" value="150" />
+            </div>
+            <div>
+              <label for="tipHmu">Hair &amp; Makeup ($)</label>
+              <input id="tipHmu" type="number" min="0" step="25" value="150" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div>
+              <label for="tipServers">Catering Staff ($/ea)</label>
+              <input id="tipServers" type="number" min="0" step="10" value="40" />
+            </div>
+            <div>
+              <label for="serverCount"># Servers / Bartenders</label>
+              <input id="serverCount" type="number" min="0" max="40" value="8" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div>
+              <label for="tipOfficiant">Officiant ($)</label>
+              <input id="tipOfficiant" type="number" min="0" step="25" value="100" />
+            </div>
+            <div>
+              <label for="tipDriver">Shuttle / Florist Delivery ($)</label>
+              <input id="tipDriver" type="number" min="0" step="25" value="100" />
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Bank Withdrawal Checklist</h2>
+          <div class="save-box">
+            <div class="save-label">Total Cash to Withdraw 1 Week Before</div>
+            <div class="save-val" id="tipTotal">$1,170</div>
+            <div class="save-sub" id="tipEnvelopes">Split into 14 labeled envelopes (hand to your coordinator)</div>
+          </div>
+          <ul class="stat-list" id="tipBreakdown"></ul>
+          <p style="font-size:12.5px; color:var(--muted); margin-top:12px;">Tip: Ask your bank for crisp $20s, $50s &amp; $100s at least 5–7 days prior so you never run out on wedding morning.</p>
+        </div>
       </div>
     </section>
 
     <section class="cta-card">
-      <h3>Track Every Phase, RSVP, Vendor Meal &amp; Hidden Fee Automatically</h3>
-      <p>Upgrade to the <strong>Floral Wedding Ultimate Binder + 10-Tab Auto-Calculating Google Sheets &amp; Excel Bundle</strong> — locked formulas, 16-phase compound tax budget, vendor quote scorer, seating capacity alerts, and 36-page printable binder.</p>
-      <a class="cta-btn" href="/wedding-bundle?utm_source=wedding_calc&utm_medium=result_cta&utm_campaign=wedding_hybrid">Get the Complete Bundle — $24.99 Instant Download →</a>
+      <h3 id="ctaHeadline">Stop Letting +$4,764 in Surprise Fees Blow Up Your Budget</h3>
+      <p>Upgrade to the <strong>Floral Wedding Ultimate Binder + 10-Tab Auto-Calculating Google Sheets &amp; Excel Bundle</strong> — 386 locked formulas, 16-phase compound tax tracker, vendor quote scorer, seating capacity alerts, and a 36-page printable binder.</p>
+      <div class="value-pills">
+        <span>✓ 10 Auto-Calculating Tabs</span>
+        <span>✓ 36-Page Blush Peony PDF</span>
+        <span>✓ Google Sheets + Excel (.xlsx)</span>
+        <span>✓ Instant Download</span>
+      </div>
+      <a class="cta-btn" href="/wedding-bundle?utm_source=wedding_calc&amp;utm_medium=result_cta&amp;utm_campaign=wedding_hybrid">Get the Complete Bundle — $24.99 (Save $9) →</a>
+      <a class="cta-secondary" href="/wedding-sheet?utm_source=wedding_calc&amp;utm_medium=secondary_cta&amp;utm_campaign=wedding_sheet">Just want the 10-Tab Spreadsheet? ($19.00) →</a>
+      <a class="cta-secondary" href="/wedding-blush?utm_source=wedding_calc&amp;utm_medium=secondary_cta&amp;utm_campaign=floral_46">Just want the 36-page Blush Peony Binder? ($14.99) →</a>
     </section>
 
-    <p class="note">For planning &amp; estimation purposes only — always confirm exact service charge, tax, and alcohol policies in your vendor contracts. 100% browser-side calculator (your numbers never leave your device).</p>
+    <section class="faq" aria-label="Frequently asked wedding budget questions">
+      <h2>Common Wedding Fee Questions</h2>
+      <details>
+        <summary>What is stacked compound tax on a wedding venue contract?</summary>
+        <p>Many venues add an 18%–25% service or administrative charge and then apply state/local sales tax to the combined subtotal (Base + Service Charge). On a $15,000 quote with 22% service and 8% tax, that compound effect alone adds $264 beyond base sales tax — and total fees add $4,764.</p>
+      </details>
+      <details>
+        <summary>How much ice, wine, beer &amp; champagne do I need?</summary>
+        <p>A common catering estimate is 1 drink per guest per hour plus 1 welcome/cocktail hour drink, split ~45% wine (5 glasses/bottle), ~32% beer, and ~23% liquor (16 pours/750 mL bottle). Plan 1.25 lbs ice/guest indoors (2.0 lbs outdoors) and 1 champagne bottle per 5.5 toast glasses.</p>
+      </details>
+      <details>
+        <summary>Do you pay full adult prices for kids and working vendors?</summary>
+        <p>Most caterers offer reduced kids&rsquo; meals and vendor meals — typically $25–$55 vs. $100–$175 for adult entrées. Separating adults, kids, highchairs, and working vendors avoids paying hundreds or thousands extra.</p>
+      </details>
+      <details>
+        <summary>When should I withdraw wedding vendor tipping cash?</summary>
+        <p>Pull cash 5–7 days before the wedding, confirm in every contract whether gratuity is already included (so you don&rsquo;t double-tip), and label one envelope per vendor for your coordinator or best man to hand out.</p>
+      </details>
+    </section>
+
+    <p class="note">For planning &amp; estimation purposes only — always confirm exact service charges, tax laws, gratuity clauses, and alcohol policies in your vendor contracts. 100% browser-side calculator (your numbers never leave your device).</p>
+  </div>
+
+  <div class="sticky-mobile-cta" aria-label="Quick upgrade">
+    <div class="s-text" id="stickyText">True shock: +$4,764<br />Track every fee automatically</div>
+    <a class="s-btn" href="/wedding-bundle?utm_source=wedding_calc&amp;utm_medium=sticky_mobile&amp;utm_campaign=wedding_hybrid">Get Bundle ($24.99)</a>
   </div>
 
   <script>
     const fmt = (n) => "$" + Math.round(n).toLocaleString("en-US");
-    function calc() {
+    let latestState = { shock: 0, base: 15000, trueTotal: 19764, caterSavings: 1760, tipTotal: 1170 };
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-btn").forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${target}`));
+        updateCta(target);
+      });
+    });
+
+    function updateCta(activeTab) {
+      const tab = activeTab || document.querySelector('.tab-btn[aria-selected="true"]').getAttribute("data-tab");
+      const h = document.getElementById("ctaHeadline");
+      const st = document.getElementById("stickyText");
+      if (tab === "catering" && latestState.caterSavings > 0) {
+        h.textContent = `You Just Spotted ${fmt(latestState.caterSavings)} in Catering Overcharges — Track Every Guest Automatically`;
+        st.innerHTML = `Catering savings: ${fmt(latestState.caterSavings)}<br />Track RSVP splits &amp; seating`;
+      } else if (tab === "tips") {
+        h.textContent = `Organize All ${fmt(latestState.tipTotal)} in Cash Envelopes, Deadlines & Hidden Fees in One File`;
+        st.innerHTML = `Tipping cash: ${fmt(latestState.tipTotal)}<br />Get the 10-tab wedding sheet`;
+      } else {
+        h.textContent = `Stop Letting +${fmt(latestState.shock)} in Surprise Fees Blow Up Your Budget`;
+        st.innerHTML = `Fee shock: +${fmt(latestState.shock)}<br />Track every fee automatically`;
+      }
+    }
+
+    function calcFees() {
       const base = Math.max(0, Number(document.getElementById("baseQuote").value) || 0);
       const svcPct = Math.max(0, Number(document.getElementById("servicePct").value) || 0) / 100;
       const taxPct = Math.max(0, Number(document.getElementById("taxPct").value) || 0) / 100;
       const compound = document.getElementById("compoundTax").checked;
+      const includeExtras = document.getElementById("includeExtras").checked;
       const guests = Math.max(1, Number(document.getElementById("guests").value) || 1);
       const hours = Math.max(1, Number(document.getElementById("hours").value) || 1);
       const warm = document.getElementById("warmOutdoor").checked;
 
       const svc = base * svcPct;
-      const tax = compound ? (base + svc) * taxPct : base * taxPct;
-      const trueTotal = base + svc + tax;
-      const shock = svc + tax;
+      const simpleTax = base * taxPct;
+      const tax = compound ? (base + svc) * taxPct : simpleTax;
+      const compoundDiff = compound ? svc * taxPct : 0;
       const extras = (guests * 3) + (base * 0.03);
+      const appliedExtras = includeExtras ? extras : 0;
+
+      const shock = svc + tax + appliedExtras;
+      const trueTotal = base + shock;
+      const denom = Math.max(1, trueTotal);
+
+      document.getElementById("segBase").style.width = `${(base / denom) * 100}%`;
+      document.getElementById("segSvc").style.width = `${(svc / denom) * 100}%`;
+      document.getElementById("segTax").style.width = `${(tax / denom) * 100}%`;
+      document.getElementById("segExt").style.width = `${(appliedExtras / denom) * 100}%`;
 
       const drinks = Math.ceil(guests * (hours + 1));
       const wine = Math.ceil((drinks * 0.45) / 5);
@@ -206,21 +708,126 @@
 
       document.getElementById("shockTotal").textContent = "+" + fmt(shock);
       document.getElementById("trueTotalLine").textContent =
-        `True Venue + Catering Total: ${fmt(trueTotal)} (vs. ${fmt(base)} base quote)`;
+        `True Total: ${fmt(trueTotal)} (vs. ${fmt(base)} base quote${includeExtras ? ", incl. optional fees" : ""})`;
       document.getElementById("outService").textContent = fmt(svc);
+      document.getElementById("outCompoundDiff").textContent = fmt(compoundDiff);
       document.getElementById("outTax").textContent = fmt(tax);
+      document.getElementById("extrasLabel").textContent = includeExtras
+        ? "Cake Cutting ($3/guest) + 3% CC Fee (included)"
+        : "Optional Cake Cutting ($3/guest) + 3% CC Fee (excluded)";
       document.getElementById("outExtras").textContent = fmt(extras);
       document.getElementById("outDrinks").textContent = `${drinks.toLocaleString("en-US")} drinks`;
       document.getElementById("outBar").textContent = `${wine} wine · ${beer} beer · ${liquor} liquor`;
       document.getElementById("outIce").textContent = `${ice} lbs`;
       document.getElementById("outBartenders").textContent = `${bartenders} bartender${bartenders === 1 ? "" : "s"}`;
       document.getElementById("outChampagne").textContent = `${champagne} bottles`;
+
+      latestState.shock = shock;
+      latestState.base = base;
+      latestState.trueTotal = trueTotal;
+      latestState.drinks = drinks;
+      latestState.ice = ice;
+      latestState.champagne = champagne;
+      updateCta();
     }
-    ["baseQuote", "servicePct", "taxPct", "compoundTax", "guests", "hours", "warmOutdoor"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", calc);
-      document.getElementById(id).addEventListener("change", calc);
+
+    function calcCatering() {
+      const aN = Math.max(0, Number(document.getElementById("adultCount").value) || 0);
+      const aP = Math.max(0, Number(document.getElementById("adultPrice").value) || 0);
+      const cN = Math.max(0, Number(document.getElementById("childCount").value) || 0);
+      const cP = Math.max(0, Number(document.getElementById("childPrice").value) || 0);
+      const vN = Math.max(0, Number(document.getElementById("vendorCount").value) || 0);
+      const vP = Math.max(0, Number(document.getElementById("vendorPrice").value) || 0);
+      const hN = Math.max(0, Number(document.getElementById("highchairCount").value) || 0);
+
+      const proper = (aN * aP) + (cN * cP) + (vN * vP);
+      const flat = (aN + cN + vN) * aP;
+      const savings = Math.max(0, flat - proper);
+      const chairs = aN + cN;
+      const roi = Math.floor(savings / 24.99);
+
+      document.getElementById("caterSavings").textContent = fmt(savings);
+      document.getElementById("caterSub").textContent = `Proper split: ${fmt(proper)} vs. ${fmt(flat)} if all plates billed at ${fmt(aP)}`;
+      document.getElementById("outChairs").textContent = `${chairs.toLocaleString("en-US")} chairs`;
+      document.getElementById("outAdultTot").textContent = `${fmt(aN * aP)} (${aN})`;
+      document.getElementById("outChildTot").textContent = `${fmt(cN * cP)} (${cN})`;
+      document.getElementById("outVendorTot").textContent = `${fmt(vN * vP)} (${vN})`;
+      document.getElementById("outHighchair").textContent = `${hN} highchair${hN === 1 ? "" : "s"}`;
+      document.getElementById("outRoi").textContent = roi > 0 ? `${roi}× bundle value` : "Saves guesswork";
+
+      latestState.caterSavings = savings;
+      updateCta();
+    }
+
+    function calcTips() {
+      const coord = Math.max(0, Number(document.getElementById("tipCoord").value) || 0);
+      const photo = Math.max(0, Number(document.getElementById("tipPhoto").value) || 0);
+      const dj = Math.max(0, Number(document.getElementById("tipDj").value) || 0);
+      const hmu = Math.max(0, Number(document.getElementById("tipHmu").value) || 0);
+      const srvEach = Math.max(0, Number(document.getElementById("tipServers").value) || 0);
+      const srvCnt = Math.max(0, Number(document.getElementById("serverCount").value) || 0);
+      const off = Math.max(0, Number(document.getElementById("tipOfficiant").value) || 0);
+      const drv = Math.max(0, Number(document.getElementById("tipDriver").value) || 0);
+
+      const srvTot = srvEach * srvCnt;
+      const total = coord + photo + dj + hmu + srvTot + off + drv;
+      const rows = [
+        ["Coordinator", coord, coord > 0 ? 1 : 0],
+        ["Photo + 2nd Shooter", photo, photo > 0 ? 1 : 0],
+        ["DJ / Band Crew", dj, dj > 0 ? 1 : 0],
+        ["Hair & Makeup", hmu, hmu > 0 ? 1 : 0],
+        [`Catering Staff (${srvCnt} × ${fmt(srvEach)})`, srvTot, srvTot > 0 ? srvCnt : 0],
+        ["Officiant", off, off > 0 ? 1 : 0],
+        ["Shuttle / Florist Delivery", drv, drv > 0 ? 1 : 0],
+      ];
+      const envs = rows.reduce((s, r) => s + r[2], 0);
+      document.getElementById("tipTotal").textContent = fmt(total);
+      document.getElementById("tipEnvelopes").textContent = `Split into ${envs} labeled envelope${envs === 1 ? "" : "s"} (hand to your coordinator)`;
+      document.getElementById("tipBreakdown").innerHTML = rows
+        .map(([label, val]) => `<li><span>${label}</span><strong>${fmt(val)}</strong></li>`)
+        .join("");
+
+      latestState.tipTotal = total;
+      updateCta();
+    }
+
+    ["baseQuote", "servicePct", "taxPct", "compoundTax", "includeExtras", "guests", "hours", "warmOutdoor"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", calcFees);
+      document.getElementById(id).addEventListener("change", calcFees);
     });
-    calc();
+    ["adultCount", "adultPrice", "childCount", "childPrice", "vendorCount", "vendorPrice", "highchairCount"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", calcCatering);
+      document.getElementById(id).addEventListener("change", calcCatering);
+    });
+    ["tipCoord", "tipPhoto", "tipDj", "tipHmu", "tipServers", "serverCount", "tipOfficiant", "tipDriver"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", calcTips);
+      document.getElementById(id).addEventListener("change", calcTips);
+    });
+
+    document.getElementById("copySummaryBtn").addEventListener("click", async () => {
+      const text =
+        `Wedding Real-Cost Check (Wright Template Co. Free Calculator):\n` +
+        `• Base Quote: ${fmt(latestState.base)}\n` +
+        `• Hidden Fees + Tax Shock: +${fmt(latestState.shock)}\n` +
+        `• True Total: ${fmt(latestState.trueTotal)}\n` +
+        `• Bar Estimate: ${latestState.drinks} drinks · ${latestState.ice} lbs ice · ${latestState.champagne} champagne bottles\n` +
+        `• Catering Overcharge Avoided: ${fmt(latestState.caterSavings)}\n` +
+        `• Day-Of Tipping Cash: ${fmt(latestState.tipTotal)}\n` +
+        `Try it free: https://wrighttemplateco.pages.dev/wedding-calc/`;
+      const fb = document.getElementById("copyFeedback");
+      try {
+        await navigator.clipboard.writeText(text);
+        fb.textContent = "Copied! Ready to paste into a text message.";
+      } catch {
+        fb.textContent = "Copy blocked by browser — take a screenshot or use Print / Save PDF.";
+      }
+      setTimeout(() => { fb.textContent = ""; }, 4000);
+    });
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    calcFees();
+    calcCatering();
+    calcTips();
   </script>
 </body>
 </html>

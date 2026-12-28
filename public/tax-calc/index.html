@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 2027 1099 Quarterly Tax Reserve, Profit &amp; Mileage Calculator — Wright Template Co.</title>
+  <meta name="description" content="Free side-hustle &amp; freelancer tax set-aside calculator: estimate net profit, self-employment/state tax reserve per quarter, mileage deductions, and home office savings — no email required." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free 1099 Quarterly Tax Reserve &amp; Mileage Calculator (2027)" />
+  <meta property="og:description" content="Estimate how much to set aside for Q1–Q4 taxes from Payhip, Etsy, Stripe, or freelance income — plus mileage &amp; home office estimates." />
+  <meta property="og:url" content="https://wrighttemplateco.pages.dev/tax-calc/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Free 1099 Quarterly Tax Reserve &amp; Mileage Calculator (2027)" />
+  <meta name="twitter:description" content="Estimate Q1–Q4 tax reserves, editable IRS mileage deductions, and simplified home office savings — no email required." />
+  <link rel="canonical" href="https://wrighttemplateco.pages.dev/tax-calc/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free 2027 1099 Quarterly Tax Reserve & Mileage Calculator",
+          "url": "https://wrighttemplateco.pages.dev/tax-calc/",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "All",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "publisher": { "@type": "Organization", "name": "Wright Template Co." }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How much should 1099 freelancers set aside for quarterly taxes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Many freelancers and side-hustlers use a rough planning rule of 25%–30% of net business profit (after deductible expenses) to cover federal, self-employment, and state taxes. Always verify exact safe-harbor estimates with the IRS or a licensed CPA."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are mileage and home office rates fixed forever?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The IRS updates the standard business mileage rate periodically. This calculator lets you edit the per-mile rate directly so your estimate always matches the current IRS rate."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+  <style>
+    :root {
+      --navy: #1E3A5F;
+      --steel: #2E5A88;
+      --ice: #E4ECF4;
+      --bg: #F4F7FA;
+      --ivory: #FAF8F2;
+      --ink: #1C2430;
+      --muted: #526071;
+      --border: #C3D1DF;
+      --white: #FFFFFF;
+      --amber-bg: #FBF0D5;
+      --amber-fg: #8A5A00;
+      --green-bg: #E6F4EA;
+      --green-fg: #137333;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: linear-gradient(180deg, var(--bg) 0%, var(--ivory) 100%); color: var(--ink); line-height: 1.5; padding: 20px 16px 72px; }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 13px; flex-wrap: wrap; }
+    .topbar a { color: var(--navy); text-decoration: none; font-weight: 700; }
+    .hero { text-align: center; margin-bottom: 18px; }
+    .eyebrow { display: inline-block; background: var(--white); color: var(--navy); border: 1px solid var(--border); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(24px, 4.2vw, 35px); color: var(--navy); letter-spacing: -0.02em; margin-bottom: 8px; line-height: 1.15; }
+    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto; font-size: 15px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--white); border: 1.5px solid var(--border); border-radius: 18px; padding: 20px; box-shadow: 0 6px 20px rgba(30,58,95,0.06); }
+    .panel h2 { font-size: 16.5px; color: var(--navy); margin-bottom: 12px; }
+    label { display: block; font-size: 12.6px; font-weight: 600; margin-bottom: 4px; }
+    input[type="number"] { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--bg); font-size: 15px; color: var(--ink); margin-bottom: 11px; min-height: 44px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kpi-box { border-radius: 12px; padding: 14px; margin-bottom: 14px; background: var(--amber-bg); border: 1.5px solid #EBD08C; }
+    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--amber-fg); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-size: 30px; font-weight: 800; color: var(--amber-fg); line-height: 1.1; margin: 2px 0; }
+    .kpi-sub { font-size: 12.5px; color: #6B4500; }
+    .stat-list { list-style: none; }
+    .stat-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #E7EEF5; font-size: 13.5px; }
+    .stat-list li strong { color: var(--navy); text-align: right; white-space: nowrap; }
+    .cta-card { margin-top: 22px; background: linear-gradient(135deg, var(--navy) 0%, var(--steel) 100%); color: var(--white); border-radius: 20px; padding: 26px 22px; text-align: center; box-shadow: 0 12px 28px rgba(30,58,95,0.22); }
+    .cta-card h3 { font-size: clamp(19px, 3vw, 23px); margin-bottom: 8px; }
+    .cta-card p { font-size: 14.2px; color: var(--ice); max-width: 600px; margin: 0 auto 16px; }
+    .cta-btn { display: inline-block; background: var(--white); color: var(--navy); font-weight: 800; font-size: 15px; padding: 13px 26px; border-radius: 999px; text-decoration: none; min-height: 46px; }
+    .cta-secondary { display: block; margin-top: 12px; color: #E8F0F8; font-size: 13px; font-weight: 600; text-decoration: underline; }
+    .disclaimer { margin-top: 18px; padding: 12px 14px; background: var(--ivory); border: 1px solid var(--border); border-radius: 12px; font-size: 12px; color: var(--muted); text-align: center; }
+
+    .tools-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 auto 16px; }
+    .tools-nav a { font-size: 12px; font-weight: 700; color: var(--navy); text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--white); }
+    .tools-nav a.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .dates-bar { margin-top: 16px; background: var(--white); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .dates-bar h3 { font-size: 13px; color: var(--navy); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+    .dates-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 640px) { .dates-grid { grid-template-columns: 1fr 1fr; } }
+    .date-pill { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 12px; }
+    .date-pill strong { display: block; color: var(--navy); font-size: 13px; }
+    .hint { font-size: 11px; color: var(--muted); margin: -7px 0 11px; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
+    .act-btn { appearance: none; border: 1.5px solid var(--navy); background: var(--white); color: var(--navy); font-weight: 700; font-size: 13px; padding: 10px 16px; border-radius: 999px; cursor: pointer; min-height: 42px; }
+    .act-btn:hover { background: var(--bg); }
+    @media print {
+      body { background: #fff !important; padding: 0 !important; }
+      .topbar, .tools-nav, .action-row, .cta-card { display: none !important; }
+      .panel, .dates-bar { box-shadow: none !important; border-color: #ccc !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="/?utm_source=tax_calc&amp;utm_medium=nav">← Wright Template Co.</a>
+      <a href="/bookkeeping-kit?utm_source=tax_calc&amp;utm_medium=nav&amp;utm_campaign=bookkeeping_kit">10-Tab 1099 Bookkeeping Kit →</a>
+    </nav>
+
+    <nav class="tools-nav" aria-label="Free calculators">
+      <a href="/wedding-calc/?utm_source=tax_calc&amp;utm_medium=cross_nav">Wedding Fee Calc</a>
+      <a href="/paycheck-calc/?utm_source=tax_calc&amp;utm_medium=cross_nav">Paycheck &amp; Debt Calc</a>
+      <a class="active" href="/tax-calc/" aria-current="page">1099 Tax Calc</a>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">100% Free • Editable IRS Mileage Rate • Browser-Side Only</div>
+      <h1>Free 1099 Quarterly Tax Reserve &amp; Mileage Calculator</h1>
+      <p>Estimate net profit, mileage &amp; simplified home-office deductions, and how much cash to set aside each quarter from freelance, Etsy, Payhip, or Stripe income.</p>
+    </header>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>1. Enter Your Annual Estimates</h2>
+        <div class="two-col">
+          <div><label for="grossInc">Annual Gross 1099 Income ($)</label><input id="grossInc" type="number" min="0" step="500" value="28000" /></div>
+          <div><label for="platFees">Platform / Stripe / Etsy Fees ($)</label><input id="platFees" type="number" min="0" step="100" value="1650" /></div>
+        </div>
+        <div class="two-col">
+          <div><label for="bizExp">Deductible Expenses ($)</label><input id="bizExp" type="number" min="0" step="100" value="3200" /></div>
+          <div><label for="reservePct">Combined Tax Reserve (%)</label><input id="reservePct" type="number" min="0" max="60" step="1" value="30" /></div>
+        </div>
+        <div class="two-col">
+          <div><label for="miles">Annual Business Miles</label><input id="miles" type="number" min="0" step="50" value="1200" /></div>
+          <div><label for="mileRate">IRS Mileage Rate ($/mi)</label><input id="mileRate" type="number" min="0" step="0.01" value="0.70" /></div>
+        </div>
+        <p class="hint">Verify the official 2027 standard business mileage rate on irs.gov before filing.</p>
+        <label for="hoSqFt">Exclusive Home Office Sq Ft (max 300 simplified @ $5/sq ft)</label>
+        <input id="hoSqFt" type="number" min="0" max="300" step="10" value="140" />
+      </div>
+
+      <div class="panel">
+        <h2>2. Your Estimated Set-Aside Plan</h2>
+        <div class="kpi-box">
+          <div class="kpi-label">Suggested Quarterly Tax Set-Aside</div>
+          <div class="kpi-val" id="outQtrReserve">$1,621</div>
+          <div class="kpi-sub" id="outAnnualReserve">Annual reserve: $6,483/yr (at 30% of net profit)</div>
+        </div>
+        <ul class="stat-list">
+          <li><span>Net Income (Gross − Fees)</span><strong id="outNetInc">$26,350</strong></li>
+          <li><span>Mileage Deduction</span><strong id="outMileDed">$840</strong></li>
+          <li><span>Simplified Home Office Deduction</span><strong id="outHoDed">$700</strong></li>
+          <li><span>Est. Net Taxable Business Profit</span><strong id="outProfit">$21,610</strong></li>
+          <li><span>Est. After-Tax Take-Home</span><strong id="outTakeHome">$15,127</strong></li>
+          <li><span>Tax Savings From Ded. + Miles + Office</span><strong id="outTaxSaved">$1,422</strong></li>
+        </ul>
+      </div>
+    </section>
+
+
+    <section class="dates-bar" aria-label="2027 to 2028 estimated quarterly tax dates">
+      <h3>Typical 2027–2028 Federal Estimated Tax Due Dates (Verify w/ IRS or CPA)</h3>
+      <div class="dates-grid">
+        <div class="date-pill"><strong>Q1 2027</strong>Apr 15, 2027</div>
+        <div class="date-pill"><strong>Q2 2027</strong>Jun 15, 2027</div>
+        <div class="date-pill"><strong>Q3 2027</strong>Sep 15, 2027</div>
+        <div class="date-pill"><strong>Q4 2027</strong>Jan 18, 2028*</div>
+      </div>
+      <p style="font-size:11px; color:var(--muted); margin-top:8px;">*Jan 15, 2028 falls on Saturday and Mon Jan 17 is MLK Jr. Day, so federal deadline shifts to the next business day (Tue Jan 18, 2028). Confirm state deadlines separately.</p>
+    </section>
+
+    <div class="action-row">
+      <button type="button" class="act-btn" id="btnCopyTax">Copy Estimate Summary</button>
+      <button type="button" class="act-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <section class="cta-card">
+      <h3 id="ctaHead">Track Every Payout, Receipt, Mile &amp; Invoice in One CPA-Ready Sheet</h3>
+      <p>Upgrade to the <strong>2027 Side-Hustle &amp; 1099 Bookkeeping + Tax Prep 10-Tab Spreadsheet</strong> — Schedule C categories, auto 50% meals rule, editable IRS mileage rate, overdue invoice alerts, Q1–Q4 tracker, and annual P&amp;L.</p>
+      <a class="cta-btn" href="/bookkeeping-kit?utm_source=tax_calc&amp;utm_medium=result_cta&amp;utm_campaign=bookkeeping_kit">Preview the Bookkeeping Storefront ($22–$29.99) →</a>
+      <a class="cta-secondary" href="/paycheck-calc/?utm_source=tax_calc&amp;utm_medium=cross_sell">Need personal budgeting too? Try our Free Paycheck &amp; Debt Calculator →</a>
+    </section>
+
+    <p class="disclaimer"><strong>IMPORTANT:</strong> Organizational bookkeeping estimator only — not tax, accounting, or legal advice. Verify exact tax rates, IRS standard mileage rates, home office eligibility, and quarterly safe-harbor deadlines (typically Apr 15, Jun 15, Sep 15, and mid-Jan) with the IRS or a licensed CPA. 100% browser-side calculator (your numbers never leave your device).</p>
+  </div>
+
+  <script>
+    const fmt = (n) => "$" + Math.round(n).toLocaleString("en-US");
+    function calc() {
+      const gross = Math.max(0, Number(document.getElementById("grossInc").value) || 0);
+      const fees = Math.max(0, Number(document.getElementById("platFees").value) || 0);
+      const exp = Math.max(0, Number(document.getElementById("bizExp").value) || 0);
+      const ratePct = Math.max(0, Number(document.getElementById("reservePct").value) || 0) / 100;
+      const miles = Math.max(0, Number(document.getElementById("miles").value) || 0);
+      const mRate = Math.max(0, Number(document.getElementById("mileRate").value) || 0);
+      const sqft = Math.min(300, Math.max(0, Number(document.getElementById("hoSqFt").value) || 0));
+
+      const netInc = Math.max(0, gross - fees);
+      const mileDed = miles * mRate;
+      const hoDed = sqft * 5;
+      const totalDed = exp + mileDed + hoDed;
+      const profit = Math.max(0, netInc - totalDed);
+      const annualTax = profit * ratePct;
+      const qtrTax = annualTax / 4;
+      const takeHome = Math.max(0, profit - annualTax);
+      const estTaxSaved = totalDed * ratePct;
+
+      document.getElementById("outQtrReserve").textContent = fmt(qtrTax);
+      document.getElementById("outAnnualReserve").textContent = `Annual reserve: ${fmt(annualTax)}/yr (at ${Math.round(ratePct * 100)}% of net profit)`;
+      document.getElementById("outNetInc").textContent = fmt(netInc);
+      document.getElementById("outMileDed").textContent = fmt(mileDed);
+      document.getElementById("outHoDed").textContent = fmt(hoDed);
+      document.getElementById("outProfit").textContent = fmt(profit);
+      document.getElementById("outTakeHome").textContent = fmt(takeHome);
+      document.getElementById("outTaxSaved").textContent = fmt(estTaxSaved);
+      document.getElementById("ctaHead").textContent = estTaxSaved > 0
+        ? `Don't Miss ${fmt(estTaxSaved)} in Estimated Tax-Reserve Reductions — Track Every Receipt`
+        : "Track Every Payout, Receipt, Mile & Invoice in One CPA-Ready Sheet";
+    }
+    ["grossInc", "platFees", "bizExp", "reservePct", "miles", "mileRate", "hoSqFt"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", calc);
+    });
+
+    document.getElementById("btnCopyTax").addEventListener("click", async () => {
+      const btn = document.getElementById("btnCopyTax");
+      const text = [
+        "Wright Template Co. — 2027 1099 Tax Reserve Estimate",
+        `Suggested Quarterly Set-Aside: ${document.getElementById("outQtrReserve").textContent} (${document.getElementById("outAnnualReserve").textContent})`,
+        `Net Income (after fees): ${document.getElementById("outNetInc").textContent}`,
+        `Mileage Deduction: ${document.getElementById("outMileDed").textContent} | Simplified Home Office: ${document.getElementById("outHoDed").textContent}`,
+        `Est. Net Taxable Profit: ${document.getElementById("outProfit").textContent}`,
+        `Est. After-Tax Take-Home: ${document.getElementById("outTakeHome").textContent}`,
+        `Est. Tax Savings from Deductions: ${document.getElementById("outTaxSaved").textContent}`,
+        "Calculator: https://wrighttemplateco.pages.dev/tax-calc/",
+        "(Organizational estimate only — not tax, accounting, or legal advice.)"
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Copied! ✓";
+        setTimeout(() => { btn.textContent = "Copy Estimate Summary"; }, 2200);
+      } catch {
+        btn.textContent = "Use Print / Save PDF";
+      }
+    });
+    calc();
+  </script>
+</body>
+</html>
