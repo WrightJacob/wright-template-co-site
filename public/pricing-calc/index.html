@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Etsy vs Payhip vs Shopify Fee &amp; Profit Margin Calculator — Wright Template Co.</title>
+  <meta name="description" content="Free seller profit calculator: compare Etsy fees (incl. 15% Offsite Ads), Payhip &amp; Shopify side-by-side, verify true net margin after labor &amp; COGS, and check discount break-even lift." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Etsy vs Payhip vs Shopify Profit Margin Calculator" />
+  <meta property="og:description" content="Stop losing money on hidden platform fees and 30% coupons. Instant net profit, margin &amp; promo break-even math." />
+  <meta property="og:url" content="https://wrighttemplateco.pages.dev/pricing-calc/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Free Etsy vs Payhip Fee &amp; Margin Calculator" />
+  <meta name="twitter:description" content="Side-by-side fee comparison + coupon break-even simulator — zero email required." />
+  <link rel="canonical" href="https://wrighttemplateco.pages.dev/pricing-calc/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Free Etsy vs Payhip vs Shopify Fee & Profit Margin Calculator",
+          "url": "https://wrighttemplateco.pages.dev/pricing-calc/",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "All",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "publisher": { "@type": "Organization", "name": "Wright Template Co." }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why does a 20% sale require way more than 20% extra orders?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Discounts come straight out of net profit while your materials, packaging, and labor stay fixed. Cutting 20% off price can shrink unit profit by 35% to 50%, requiring 50% to 100% more orders just to earn the same dollar profit."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+  <style>
+    :root { --dark:#2D2638; --med:#8C6A3E; --soft:#EBE7F0; --bg:#F5F3F8; --ivory:#FAF9F6; --ink:#1E1B24; --muted:#5E5869; --border:#CFC8D8; --white:#FFFFFF; --green-bg:#E6F4EA; --green-fg:#137333; --red-bg:#FCE8E6; --red-fg:#A50E0E; --gold-bg:#FBF0D5; --gold-fg:#7C5400; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:linear-gradient(180deg,var(--bg) 0%,var(--ivory) 100%); color:var(--ink); line-height:1.5; padding:20px 16px 90px; }
+    .wrap { max-width:900px; margin:0 auto; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; font-size:13px; flex-wrap:wrap; }
+    .topbar a { color:var(--dark); text-decoration:none; font-weight:700; }
+    .hero { text-align:center; margin-bottom:20px; }
+    .eyebrow { display:inline-block; background:var(--white); color:var(--dark); border:1px solid var(--border); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+    .hero h1 { font-size:clamp(24px,4.2vw,35px); color:var(--dark); letter-spacing:-0.02em; margin-bottom:8px; line-height:1.15; }
+    .hero p { color:var(--muted); max-width:640px; margin:0 auto; font-size:15px; }
+    .grid { display:grid; grid-template-columns:1fr 1.15fr; gap:16px; }
+    .card { background:var(--white); border:1.5px solid var(--border); border-radius:18px; padding:20px; box-shadow:0 6px 20px rgba(45,38,56,0.06); }
+    .card h2 { font-size:16px; color:var(--dark); margin-bottom:12px; }
+    .pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    label { display:block; font-size:12px; font-weight:700; margin:10px 0 4px; }
+    input[type="number"] { width:100%; padding:10px 11px; border:1.5px solid var(--border); border-radius:10px; font-size:15px; background:#FFFDF5; min-height:44px; }
+    input[type="number"]:focus { outline:2px solid var(--dark); border-color:var(--dark); }
+    table { width:100%; border-collapse:collapse; font-size:13px; margin-top:6px; }
+    th { background:var(--dark); color:var(--white); padding:9px 8px; text-align:left; font-size:11.5px; }
+    td { padding:9px 8px; border-bottom:1px solid var(--soft); }
+    tr.win { background:var(--green-bg); font-weight:700; }
+    .num { text-align:right; font-variant-numeric:tabular-nums; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+    .pill-good { background:var(--green-bg); color:var(--green-fg); }
+    .pill-warn { background:var(--gold-bg); color:var(--gold-fg); }
+    .pill-bad { background:var(--red-bg); color:var(--red-fg); }
+    .kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+    .kpi { background:var(--ivory); border:1px solid var(--border); border-left:4px solid var(--dark); border-radius:12px; padding:11px; }
+    .kpi.gold { border-left-color:var(--med); }
+    .kpi-lbl { font-size:10.5px; font-weight:700; text-transform:uppercase; color:var(--muted); }
+    .kpi-val { font-size:21px; font-weight:800; color:var(--dark); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:11px 18px; border-radius:999px; text-decoration:none; font-weight:700; font-size:14px; border:0; cursor:pointer; }
+    .btn-ghost { background:var(--soft); color:var(--dark); width:100%; margin-top:12px; }
+    .btn-primary { background:var(--med); color:var(--white); }
+    .btn-secondary { background:var(--white); color:var(--dark); }
+    .cta-box { margin-top:18px; background:linear-gradient(135deg,var(--dark) 0%,#1E1729 100%); color:var(--white); border-radius:18px; padding:22px; text-align:center; }
+    .cta-box h3 { font-size:20px; margin-bottom:6px; }
+    .cta-box p { font-size:14px; color:#E4DEED; max-width:580px; margin:0 auto 14px; }
+    .btns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    footer { text-align:center; font-size:12px; color:var(--muted); margin-top:22px; }
+    footer a { color:var(--dark); font-weight:600; text-decoration:none; }
+    @media (max-width:740px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar">
+      <a href="/">← Wright Template Co. Hub</a>
+      <a href="/tax-calc/">1099 Tax Calculator →</a>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">Free Seller Tool • Zero Email • Editable Fees</div>
+      <h1>Etsy vs. Payhip vs. Shopify Profit Calculator</h1>
+      <p>Check your real take-home profit after materials, shipping, labor &amp; platform fees — plus how many extra sales a discount actually needs.</p>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Product Inputs</h2>
+        <div class="pair">
+          <div><label for="price">Item Price ($)</label><input id="price" type="number" min="1" step="0.01" value="24.99" /></div>
+          <div><label for="shipChg">Shipping Charged ($)</label><input id="shipChg" type="number" min="0" step="0.01" value="0" /></div>
+        </div>
+        <div class="pair">
+          <div><label for="cogs">Materials / COGS ($)</label><input id="cogs" type="number" min="0" step="0.01" value="3.50" /></div>
+          <div><label for="pkg">Packaging + Ship Paid ($)</label><input id="pkg" type="number" min="0" step="0.01" value="0" /></div>
+        </div>
+        <div class="pair">
+          <div><label for="mins">Labor Time (mins)</label><input id="mins" type="number" min="0" step="1" value="10" /></div>
+          <div><label for="rate">Hourly Rate ($/hr)</label><input id="rate" type="number" min="0" step="1" value="25" /></div>
+        </div>
+        <label for="discPct">Test Promo / Coupon Discount (%)</label>
+        <input id="discPct" type="number" min="0" max="70" step="5" value="20" />
+        <label for="goalMo">Monthly Net Profit Goal ($)</label>
+        <input id="goalMo" type="number" min="100" step="100" value="2000" />
+        <button class="btn btn-ghost" id="copyBtn" type="button">📋 Copy Margin Breakdown</button>
+      </div>
+
+      <div class="card">
+        <h2>Side-by-Side Platform Profit</h2>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-lbl">Best Net Profit / Order</div>
+            <div class="kpi-val" id="outBest">$0.00</div>
+          </div>
+          <div class="kpi gold">
+            <div class="kpi-lbl">Promo Extra Sales Needed</div>
+            <div class="kpi-val" id="outLift">0%</div>
+          </div>
+        </div>
+
+        <table aria-label="Platform fee comparison">
+          <thead>
+            <tr><th>Platform</th><th class="num">Est. Fees</th><th class="num">Net $</th><th class="num">Margin</th><th class="num">Goal Units</th></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+
+        <div style="margin-top:14px;padding:12px;border-radius:12px;background:var(--ivory);border:1px solid var(--border);font-size:13px;" id="promoBox"></div>
+      </div>
+    </section>
+
+    <section class="cta-box">
+      <h3>Price Every Product Like a CFO — Not a Guess</h3>
+      <p>Combine this with our <strong>Wave 4 Seller Pricing &amp; Fee Command Center</strong> (10 tabs: bulk COGS waste, 12-SKU portfolio, Offsite Ads matrix, reorder alerts &amp; annual P&amp;L) and our <strong>1099 Tax Calculator</strong>.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="/tax-calc/">Open Free 1099 Tax Calculator →</a>
+        <a class="btn btn-secondary" href="/all?utm_source=pricing_calc&amp;utm_medium=cta">Browse All 60+ Templates</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Default US fee assumptions (verify live terms): Etsy $0.20 + 6.5% + 3% + $0.25 (+15% Offsite Ads option) • Payhip Free 5% + Stripe 2.9% + $0.30 • Shopify Stripe only (ex. monthly plan). Planning estimates only — not financial or tax advice.</p>
+      <p style="margin-top:6px;"><a href="/wedding-calc/">Wedding Calc</a> • <a href="/paycheck-calc/">Paycheck Calc</a> • <a href="/tax-calc/">1099 Tax Calc</a> • <a href="/grocery-calc/">Grocery Calc</a> • <a href="/trip-calc/">Group Trip Calc</a></p>
+    </footer>
+  </main>
+
+  <script>
+    const money = n => (n < 0 ? "-$" : "$") + Math.abs(n).toFixed(2);
+    const ids = ["price","shipChg","cogs","pkg","mins","rate","discPct","goalMo"];
+    const els = Object.fromEntries(ids.map(i => [i, document.getElementById(i)]));
+    let summary = "";
+
+    function feesFor(plat, gross) {
+      if (plat === "Etsy") return 0.20 + gross * (0.065 + 0.03) + 0.25;
+      if (plat === "Etsy w/ 15% Ads") return 0.20 + gross * (0.065 + 0.03 + 0.15) + 0.25;
+      if (plat === "Payhip Free") return gross * (0.05 + 0.029) + 0.30;
+      return gross * 0.029 + 0.30; // Shopify Stripe ex-sub
+    }
+
+    function calc() {
+      const price = Math.max(0.01, Number(els.price.value) || 0);
+      const ship = Math.max(0, Number(els.shipChg.value) || 0);
+      const cogs = Math.max(0, Number(els.cogs.value) || 0);
+      const pkg = Math.max(0, Number(els.pkg.value) || 0);
+      const labor = ((Math.max(0, Number(els.mins.value) || 0)) / 60) * Math.max(0, Number(els.rate.value) || 0);
+      const disc = Math.min(90, Math.max(0, Number(els.discPct.value) || 0)) / 100;
+      const goal = Math.max(1, Number(els.goalMo.value) || 2000);
+      const gross = price + ship;
+      const cost = cogs + pkg + labor;
+
+      const plats = ["Etsy", "Etsy w/ 15% Ads", "Payhip Free", "Shopify (ex-sub)"];
+      const rows = plats.map(p => {
+        const fee = feesFor(p, gross);
+        const net = gross - cost - fee;
+        const margin = gross > 0 ? net / gross : 0;
+        const units = net > 0 ? Math.ceil(goal / net) : "∞";
+        return { p, fee, net, margin, units };
+      });
+      const maxNet = Math.max(...rows.map(r => r.net));
+      document.getElementById("outBest").textContent = money(maxNet);
+
+      const tbody = document.getElementById("tbody");
+      tbody.innerHTML = "";
+      rows.forEach(r => {
+        const tr = document.createElement("tr");
+        if (r.net === maxNet && r.net > 0) tr.className = "win";
+        const cls = r.margin >= 0.35 ? "pill-good" : r.margin >= 0.15 ? "pill-warn" : "pill-bad";
+        tr.innerHTML = `<td>${r.p}</td><td class="num">${money(r.fee)}</td><td class="num">${money(r.net)}</td><td class="num"><span class="pill ${cls}">${(r.margin*100).toFixed(1)}%</span></td><td class="num">${r.units}</td>`;
+        tbody.appendChild(tr);
+      });
+
+      // Promo break-even test on Etsy standard
+      const baseNet = rows[0].net;
+      const salePrice = price * (1 - disc) + ship;
+      const saleNet = salePrice - cost - feesFor("Etsy", salePrice);
+      const promoBox = document.getElementById("promoBox");
+      if (disc === 0) {
+        document.getElementById("outLift").textContent = "0%";
+        promoBox.innerHTML = `<strong>No discount active.</strong> Test 15–30% above to see the hidden volume lift Etsy sellers miss.`;
+      } else if (saleNet <= 0) {
+        document.getElementById("outLift").textContent = "LOSS!";
+        promoBox.innerHTML = `<strong style="color:#A50E0E;">Warning:</strong> A <strong>${Math.round(disc*100)}% off</strong> sale on Etsy puts your profit at <strong>${money(saleNet)}/order</strong> (negative after labor/COGS).`;
+      } else {
+        const lift = baseNet > 0 ? ((baseNet / saleNet) - 1) * 100 : 0;
+        document.getElementById("outLift").textContent = `+${Math.round(lift)}%`;
+        promoBox.innerHTML = `A <strong>${Math.round(disc*100)}% off</strong> coupon on Etsy cuts profit from <strong>${money(baseNet)}</strong> → <strong>${money(saleNet)}/order</strong>. You need <strong>+${Math.round(lift)}% more orders</strong> just to break even on total profit!`;
+      }
+
+      summary = `Seller Margin Snapshot ($${price.toFixed(2)} + $${ship.toFixed(2)} ship):\n` +
+        rows.map(r => `- ${r.p}: Fees ${money(r.fee)} | Net ${money(r.net)} (${(r.margin*100).toFixed(1)}%)`).join("\n");
+    }
+
+    ids.forEach(i => els[i].addEventListener("input", calc));
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("copyBtn");
+      try { await navigator.clipboard.writeText(summary); btn.textContent = "✓ Copied!"; }
+      catch { btn.textContent = "Ready to copy"; }
+      setTimeout(() => { btn.textContent = "📋 Copy Margin Breakdown"; }, 2000);
+    });
+    calc();
+  </script>
+</body>
+</html>
