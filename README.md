@@ -13,9 +13,9 @@ $0/month Cloudflare Pages site hosting:
 4. Click **Save and Deploy** → live on `wrighttemplateco.pages.dev` (optionally bind `wrighttemplateco.com` later).
 5. *(Optional for click counts)*: Bind a free Workers KV namespace named `CLICK_METRICS` under **Settings → Functions → KV namespace bindings**.
 
-## Pending Live Payhip URL Swaps
-Update `DESTINATION_URLS` in `functions/[[slug]].js` as soon as new SKUs publish:
-- `wedding-bundle` → `$24.99` Floral Wedding Hybrid Bundle live `/b/...` URL
-- `wedding-sheet` → `$19.00` Auto-Calculating Wedding Spreadsheet live `/b/...` URL
-- `paycheck-kit` → Wave 2 Paycheck & Debt Spreadsheet Kit (currently routes to live PDF budget planner `wAf3e`)
-- `bookkeeping-kit` → Wave 2 Small-Business Bookkeeping Kit
+## Live & Pending Payhip URL Swaps
+In `functions/[[slug]].js`:
+- `wedding-bundle` → `https://payhip.com/b/gz8K2` (**LIVE** — `$24.99` Floral Wedding Hybrid Bundle)
+- `wedding-sheet` → `https://payhip.com/b/BUhLR` (**LIVE** — `$19.00` Auto-Calculating Wedding Spreadsheet)
+- `paycheck-kit` → Wave 2A Paycheck & Debt Spreadsheet Kit (currently routes to live PDF budget planner `wAf3e`)
+- `bookkeeping-kit` → Wave 2B Small-Business Bookkeeping Kit (pending live `/b/...` URL)

@@ -9,9 +9,9 @@
  */
 
 const DESTINATION_URLS = {
-  // Wave 1 pending live /b/... URLs (keep storefront fallback until published — zero placeholders)
-  "wedding-bundle": "https://payhip.com/WrightTemplateCo",
-  "wedding-sheet": "https://payhip.com/WrightTemplateCo",
+  // Wave 1 LIVE Payhip /b/... URLs (Published Dec 27, 2026)
+  "wedding-bundle": "https://payhip.com/b/gz8K2",
+  "wedding-sheet": "https://payhip.com/b/BUhLR",
 
   // Wave 2 future spreadsheet kit fallbacks (routes to live related PDF planner today)
   "paycheck-kit": "https://payhip.com/b/wAf3e",
