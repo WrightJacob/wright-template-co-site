@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Wedding Hidden-Fee, Stacked Tax &amp; Bar Calculator — Wright Template Co.</title>
+  <meta name="description" content="Calculate hidden wedding venue service charges (18-25%), stacked compound sales tax, ice pounds, bartenders, and champagne bottles in 30 seconds." />
+  <style>
+    :root {
+      --berry: #8E1B47;
+      --plum: #6B2142;
+      --rose: #B56A78;
+      --blush: #FDF5F8;
+      --ivory: #FAF8F2;
+      --ink: #202124;
+      --muted: #5F6368;
+      --border: #E6C7D0;
+      --white: #FFFFFF;
+      --red-bg: #FCE8E6;
+      --red-fg: #C5221F;
+      --green-bg: #E6F4EA;
+      --green-fg: #137333;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: linear-gradient(180deg, var(--blush) 0%, var(--ivory) 100%);
+      color: var(--ink);
+      padding: 24px 16px 56px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: 13px; }
+    .topbar a { color: var(--berry); text-decoration: none; font-weight: 700; }
+    .hero { text-align: center; margin-bottom: 24px; }
+    .hero h1 { font-size: 28px; color: var(--berry); letter-spacing: -0.02em; margin-bottom: 8px; }
+    .hero p { color: var(--muted); font-size: 15px; max-width: 600px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 18px rgba(142, 27, 71, 0.06);
+    }
+    .panel h2 { font-size: 16px; color: var(--plum); margin-bottom: 14px; border-bottom: 1px solid var(--blush); padding-bottom: 8px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
+    input[type="number"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--blush);
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .shock-box {
+      background: var(--red-bg);
+      border: 1.5px solid #F4C7C3;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .shock-label { font-size: 12px; font-weight: 700; color: var(--red-fg); text-transform: uppercase; letter-spacing: 0.05em; }
+    .shock-val { font-size: 28px; font-weight: 800; color: var(--red-fg); margin: 2px 0; }
+    .shock-sub { font-size: 12.5px; color: #7A1C19; }
+    .stat-list { list-style: none; }
+    .stat-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #F1EAEC;
+      font-size: 14px;
+    }
+    .stat-list li strong { color: var(--berry); }
+    .cta-card {
+      margin-top: 22px;
+      background: linear-gradient(135deg, var(--berry) 0%, var(--plum) 100%);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(142, 27, 71, 0.22);
+    }
+    .cta-card h3 { font-size: 21px; margin-bottom: 8px; }
+    .cta-card p { font-size: 14.5px; color: #F9DCE5; max-width: 580px; margin: 0 auto 16px; }
+    .cta-btn {
+      display: inline-block;
+      background: var(--white);
+      color: var(--berry);
+      font-weight: 800;
+      font-size: 15px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .cta-btn:hover { background: var(--blush); }
+    .note { text-align: center; margin-top: 18px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="/">← Wright Template Co.</a>
+      <a href="/wedding-bundle?utm_source=wedding_calc&utm_medium=nav&utm_campaign=wedding_hybrid">Get the Full 10-Tab Tracker ($24.99) →</a>
+    </nav>
+
+    <header class="hero">
+      <h1>Free Wedding Hidden-Fee &amp; Bar Calculator</h1>
+      <p>Most couples get hit with $2,000–$5,000 in venue service charges, stacked compound tax, gratuities, and bar shortages. Check your real total in 30 seconds.</p>
+    </header>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>1. Enter Your Wedding Quotes</h2>
+        <label for="baseQuote">Venue + Catering Base Quote ($)</label>
+        <input id="baseQuote" type="number" min="0" step="500" value="15000" />
+
+        <label for="servicePct">Venue Service / Admin Charge (%)</label>
+        <input id="servicePct" type="number" min="0" max="40" step="1" value="22" />
+
+        <label for="taxPct">Local Sales Tax (%)</label>
+        <input id="taxPct" type="number" min="0" max="20" step="0.25" value="8" />
+
+        <label class="check-row">
+          <input id="compoundTax" type="checkbox" checked />
+          Stacked Compound Tax (taxes Base + Service Charge)
+        </label>
+
+        <label for="guests">Drinking Adult Guests</label>
+        <input id="guests" type="number" min="10" max="500" step="5" value="100" />
+
+        <label for="hours">Reception Hours</label>
+        <input id="hours" type="number" min="2" max="10" step="0.5" value="5" />
+
+        <label class="check-row">
+          <input id="warmOutdoor" type="checkbox" />
+          Outdoor / Warm Weather Reception (needs 2.0 lbs ice/guest)
+        </label>
+      </div>
+
+      <div class="panel">
+        <h2>2. Your True Out-of-Pocket Reality</h2>
+        <div class="shock-box">
+          <div class="shock-label">Hidden Fee + Tax Shock</div>
+          <div class="shock-val" id="shockTotal">+$4,764</div>
+          <div class="shock-sub" id="trueTotalLine">True Venue + Catering Total: $19,764 (vs. $15,000 base quote)</div>
+        </div>
+
+        <ul class="stat-list">
+          <li><span>Service / Admin Charge</span><strong id="outService">$3,300</strong></li>
+          <li><span>Sales Tax (incl. compound effect)</span><strong id="outTax">$1,464</strong></li>
+          <li><span>Est. Cake Cutting ($3/guest) + 3% CC Risk</span><strong id="outExtras">$750</strong></li>
+          <li><span>Estimated Total Drinks Needed</span><strong id="outDrinks">600 drinks</strong></li>
+          <li><span>Wine / Beer / Liquor Split</span><strong id="outBar">54 wine · 192 beer · 9 liquor</strong></li>
+          <li><span>Ice Needed</span><strong id="outIce">125 lbs</strong></li>
+          <li><span>Bartenders Needed (1:50 cocktail)</span><strong id="outBartenders">2 bartenders</strong></li>
+          <li><span>Champagne Toast Bottles</span><strong id="outChampagne">19 bottles</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cta-card">
+      <h3>Track Every Phase, RSVP, Vendor Meal &amp; Hidden Fee Automatically</h3>
+      <p>Upgrade to the <strong>Floral Wedding Ultimate Binder + 10-Tab Auto-Calculating Google Sheets &amp; Excel Bundle</strong> — locked formulas, 16-phase compound tax budget, vendor quote scorer, seating capacity alerts, and 36-page printable binder.</p>
+      <a class="cta-btn" href="/wedding-bundle?utm_source=wedding_calc&utm_medium=result_cta&utm_campaign=wedding_hybrid">Get the Complete Bundle — $24.99 Instant Download →</a>
+    </section>
+
+    <p class="note">For planning &amp; estimation purposes only — always confirm exact service charge, tax, and alcohol policies in your vendor contracts. 100% browser-side calculator (your numbers never leave your device).</p>
+  </div>
+
+  <script>
+    const fmt = (n) => "$" + Math.round(n).toLocaleString("en-US");
+    function calc() {
+      const base = Math.max(0, Number(document.getElementById("baseQuote").value) || 0);
+      const svcPct = Math.max(0, Number(document.getElementById("servicePct").value) || 0) / 100;
+      const taxPct = Math.max(0, Number(document.getElementById("taxPct").value) || 0) / 100;
+      const compound = document.getElementById("compoundTax").checked;
+      const guests = Math.max(1, Number(document.getElementById("guests").value) || 1);
+      const hours = Math.max(1, Number(document.getElementById("hours").value) || 1);
+      const warm = document.getElementById("warmOutdoor").checked;
+
+      const svc = base * svcPct;
+      const tax = compound ? (base + svc) * taxPct : base * taxPct;
+      const trueTotal = base + svc + tax;
+      const shock = svc + tax;
+      const extras = (guests * 3) + (base * 0.03);
+
+      const drinks = Math.ceil(guests * (hours + 1));
+      const wine = Math.ceil((drinks * 0.45) / 5);
+      const beer = Math.ceil(drinks * 0.32);
+      const liquor = Math.ceil((drinks * 0.23) / 16);
+      const ice = Math.ceil(guests * (warm ? 2.0 : 1.25));
+      const bartenders = Math.ceil(guests / 50);
+      const champagne = Math.ceil(guests / 5.5);
+
+      document.getElementById("shockTotal").textContent = "+" + fmt(shock);
+      document.getElementById("trueTotalLine").textContent =
+        `True Venue + Catering Total: ${fmt(trueTotal)} (vs. ${fmt(base)} base quote)`;
+      document.getElementById("outService").textContent = fmt(svc);
+      document.getElementById("outTax").textContent = fmt(tax);
+      document.getElementById("outExtras").textContent = fmt(extras);
+      document.getElementById("outDrinks").textContent = `${drinks.toLocaleString("en-US")} drinks`;
+      document.getElementById("outBar").textContent = `${wine} wine · ${beer} beer · ${liquor} liquor`;
+      document.getElementById("outIce").textContent = `${ice} lbs`;
+      document.getElementById("outBartenders").textContent = `${bartenders} bartender${bartenders === 1 ? "" : "s"}`;
+      document.getElementById("outChampagne").textContent = `${champagne} bottles`;
+    }
+    ["baseQuote", "servicePct", "taxPct", "compoundTax", "guests", "hours", "warmOutdoor"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", calc);
+      document.getElementById(id).addEventListener("change", calc);
+    });
+    calc();
+  </script>
+</body>
+</html>
